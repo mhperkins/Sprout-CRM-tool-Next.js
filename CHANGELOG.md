@@ -2,6 +2,18 @@
 
 ---
 
+## 2026-12-01: Giving Tuesday donor email + Quick Hit quotes and photos
+
+Merge `1dc789a` (`giving-tuesday-email`). Effort: medium.
+
+- **Why:** Danielle's one-off Giving Tuesday letter needed two offset testimonials and photos mid-body, which Quick Hit couldn't do.
+- **Quick Hit body syntax:** `> ` lines render as an indented italic quote with a green left bar, `> — Name` as the credit; `![alt](URL)` alone on a line renders a full-width photo; `## ` renders a bold subheading. A blank heading is skipped when the body has text. Plain copy renders unchanged.
+- **The email:** draft `nl_dec_2026_giving_tuesday`, wording exactly as written. Header photo Crowd 3, Crowd too under the testimonials (Drive coverage folder, cropped 3:2, uploaded to `newsletter-images/oneoff/`). Give to the Seed Fund buttons + footer Donate → `givebutter.com/RJE34`.
+- **Permissions checked:** Isabella Paris and The Bar Nun Life both chose share-with-name on their impact surveys.
+- **Export:** `virtual-agency/employees/Communications/deliverables/2026-12-01_giving-tuesday-email.html` for Campaign Monitor (Sprout-Community + Sprout-Donors). Max sends.
+
+---
+
 ## 2026-11-24: One submission form, Links panel, Nyrie/CAMBA
 
 Merges `52f5f2d` (`quick-links`) + `27adcef` (`submit-form`); migration `sprout_showcase_started_step`. Effort: medium.
