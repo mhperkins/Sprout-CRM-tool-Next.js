@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery: Giving Tuesday body button</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+  * { box-sizing: border-box; }
+  body { margin:0; background:#030000; font-family:'Lato',Helvetica,Arial,sans-serif; color:#fff; min-height:100vh; display:flex; }
+  .slide { margin:auto; width:100%; max-width:1100px; padding:48px 40px; }
+  .eyebrow { color:#C6C902; font-weight:900; letter-spacing:3px; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:42px; font-weight:900; margin:10px 0 6px; line-height:1.1; }
+  .sub { color:#bdbdb8; font-size:18px; margin:0 0 22px; }
+  .badges { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+  .badge { border-radius:999px; padding:7px 14px; font-size:13px; font-weight:900; }
+  .b1 { background:#C6C902; color:#030000; } .b2 { background:#E10098; } .b3 { background:#73C4D6; color:#030000; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#151313; border-radius:12px; padding:20px; border-top:5px solid var(--c); }
+  .card .ic { font-size:26px; }
+  .card h3 { margin:8px 0 8px; font-size:18px; font-weight:900; }
+  .card p { color:#d6d6d2; font-size:14px; line-height:1.55; margin:0; }
+  code { background:#2a2626; padding:1px 6px; border-radius:4px; color:#FAD100; font-size:13px; }
+  .btn { display:inline-block; margin-top:10px; background:#E10098; color:#fff; font-weight:900; padding:10px 20px; border-radius:6px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="eyebrow">Sprout CRM · Delivery · 2026-12-01</div>
+  <h1>A third Give button, mid-email</h1>
+  <p class="sub">Giving Tuesday email: one more Give to the Seed Fund button between the testimonials and the photo.</p>
+  <div class="badges">
+    <span class="badge b1">main · f931b3d</span>
+    <span class="badge b2">branch body-button (merged)</span>
+    <span class="badge b3">Effort: low</span>
+  </div>
+  <div class="grid">
+    <div class="card" style="--c:#E10098"><div class="ic">🔘</div><h3>New body rule</h3>
+      <p><code>[[Button text]](URL)</code> on its own line makes a pink button anywhere in a Quick Hit body.</p>
+      <span class="btn">Give to the Seed Fund →</span></div>
+    <div class="card" style="--c:#C6C902"><div class="ic">💌</div><h3>Draft updated</h3>
+      <p><code>nl_dec_2026_giving_tuesday</code> now has 3 Give buttons + footer Donate, all to givebutter.com/RJE34.</p></div>
+    <div class="card" style="--c:#73C4D6"><div class="ic">📤</div><h3>Export matches</h3>
+      <p>The Campaign Monitor HTML file is byte-for-byte the saved draft. Checked at 680 and 390px; build passes.</p></div>
+  </div>
+</div>
+</body>
+</html>
