@@ -84,7 +84,7 @@ export async function POST(req) {
     } catch {
       return fail(UNAVAILABLE, 503);
     }
-    const out = await startApplication({ name: data.name, email: data.email, role: data.role });
+    const out = await startApplication({ name: data.name, email: data.email, role: data.role, role_other: data.role_other });
     if (out.error) {
       console.error("showcase start — save failed:", out.error);
       return fail("We could not save that. Please try again.", 500);
@@ -103,6 +103,7 @@ export async function POST(req) {
     // Name, email and role come from step 1 as saved; step 2 cannot rewrite them.
     const saved = row.data || {};
     const full = { ...data, name: saved.name, email: saved.email, role: saved.role };
+    if (saved.role_other) full.role_other = saved.role_other; else delete full.role_other;
     const problems = workProblems(full);
     if (problems.length) return fail(problems[0]);
 

@@ -100,7 +100,7 @@ export default function ShowcaseForm({ resumeToken = "" }) {
     if (problems.length) { setErr(problems[0]); return; }
     setErr(""); setBusy(true);
     try {
-      const json = await post({ step: "start", data: { name: d.name, email: d.email, role: d.role } });
+      const json = await post({ step: "start", data: { name: d.name, email: d.email, role: d.role, role_other: d.role === "Something else" ? d.role_other : "" } });
       setToken(json.token);
       remember(json.token);
       setStep(2);
@@ -210,6 +210,10 @@ export default function ShowcaseForm({ resumeToken = "" }) {
                   </button>
                 ))}
               </div>
+              {d.role === "Something else" && (
+                <input className="pt-in" style={{ marginTop: 10 }} value={d.role_other || ""} maxLength={80} onChange={set("role_other")}
+                  placeholder="What is it? (comedy, jewelry, prints...)" aria-label="What do you do?" />
+              )}
             </div>
             <div className="pt-fg">
               <label className="pt-lbl" htmlFor="sc-name">Your name<span className="pt-req">*</span></label>

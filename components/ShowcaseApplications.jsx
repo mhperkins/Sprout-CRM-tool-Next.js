@@ -22,7 +22,7 @@ import {
   fetchAllProgramEntries,
   fetchSurveyInvites,
 } from "../lib/services";
-import { showcaseLinks, showcaseInstagramUrl, showcaseToText, splitName } from "../lib/showcaseForm";
+import { showcaseLinks, showcaseInstagramUrl, showcaseToText, splitName, roleLabel } from "../lib/showcaseForm";
 import PastParticipants from "./PastParticipants";
 import { buildPastParticipants } from "../lib/pastParticipants";
 
@@ -179,7 +179,7 @@ export default function ShowcaseApplications({
     const existing = matchOf(app);
     const stamp = today();
     const where = ev ? ` for ${ev.name}` : "";
-    const summary = `Applied to showcase${where} (${d.role || "showcase"}).`;
+    const summary = `Applied to showcase${where} (${roleLabel(d) || "showcase"}).`;
 
     let contact;
     if (existing) {
@@ -282,7 +282,7 @@ export default function ShowcaseApplications({
       campaign: "",
       campaign_id: "",
       tags: ["submit_started"],
-      notes: `Started a submission at /submit on ${String(app.created_at || "").slice(0, 10)} (${d.role || "no type"}) and didn't finish. Added to the mailing list ${stamp}.`,
+      notes: `Started a submission at /submit on ${String(app.created_at || "").slice(0, 10)} (${roleLabel(d) || "no type"}) and didn't finish. Added to the mailing list ${stamp}.`,
       relationship_status: "cool",
       next_action: "",
       next_action_date: null,
@@ -316,7 +316,7 @@ export default function ShowcaseApplications({
         <div>
           <div className="sa-hd">
             <h3>{d.name || "(no name given)"}</h3>
-            {d.role && <span className={`sa-tag ${roleClass}`}>{d.role}</span>}
+            {d.role && <span className={`sa-tag ${roleClass}`}>{roleLabel(d)}</span>}
             {match && <span className="sa-tag ok">{app.contact_id ? "On mailing list" : "In CRM"}</span>}
           </div>
           <div className="sa-meta">
@@ -365,7 +365,7 @@ export default function ShowcaseApplications({
         <div>
           <div className="sa-hd">
             <h3>{d.name || "(no name given)"}</h3>
-            {d.role && <span className={`sa-tag ${roleClass}`}>{d.role}</span>}
+            {d.role && <span className={`sa-tag ${roleClass}`}>{roleLabel(d)}</span>}
             {app.status === "accepted" && <span className="sa-tag ok">Accepted{ev ? ` · ${ev.name}` : ""}</span>}
             {app.status === "new" && match && <span className="sa-tag known">Already in the CRM</span>}
           </div>

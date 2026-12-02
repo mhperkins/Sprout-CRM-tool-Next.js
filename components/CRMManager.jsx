@@ -55,7 +55,7 @@ import {
   fetchEventSlots,
 } from "../lib/services";
 import { shortDate as slotDate, timeRange as slotTimes } from "../lib/booking";
-import { programLinks, programToText } from "../lib/programForm";
+import { programLinks, programToText, roleLabel } from "../lib/programForm";
 import { PORTAL_SECTIONS, FIELD_BY_KEY, displayValue, portalProgress, sectionProgress, portalToText, isBlank as pIsBlank, pickOrganizer, portalSeedFromCRM } from "../lib/eventPortal";
 import { buildNewsletter, TEMPLATES, defaultMonthYear, COMPACT_SECTIONS, QUICK_HIT_SECTIONS, blankCompactItem, COMPACT_BLOCKS, QUICK_HIT_BLOCKS, COMPACT_FIXED_TOP, COMPACT_FIXED_BOTTOM, QH_FIXED_TOP, QH_FIXED_BOTTOM, orderedBlockIds } from "../lib/newsletter";
 import { validateContact, validateOrg } from "../lib/schemas";
@@ -4067,7 +4067,7 @@ function EventProgramPanel({program,onCreate,onRotate,onDeleteEntry,onRefresh,sh
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
                       <div style={{fontSize:14,fontWeight:900}}>{d.name||"(no name)"}</div>
-                      {d.role&&<span className="type-tag">{d.role}</span>}
+                      {roleLabel(d)&&<span className="type-tag">{roleLabel(d)}</span>}
                       <span style={{marginLeft:"auto",fontSize:10.5,color:"var(--g400)"}}>Sent {new Date(en.created_at).toLocaleDateString()}</span>
                     </div>
                     {d.bio&&<div style={{fontSize:12,lineHeight:1.65,color:"var(--g600)",whiteSpace:"pre-wrap",marginTop:6}}>{d.bio}</div>}
@@ -4761,7 +4761,7 @@ function EventDetailPage({event,allEvents,contacts,onBack,onDelete,onUpdateEvent
                       : <div style={{width:30,height:30,borderRadius:"50%",background:"var(--g100)",flexShrink:0}}/>}
                     <div style={{minWidth:0}}>
                       <div style={{fontSize:12.5,fontWeight:700,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{en.data?.name||"(no name)"}</div>
-                      {en.data?.role&&<div style={{fontSize:10.5,color:"var(--g500)"}}>{en.data.role}</div>}
+                      {roleLabel(en.data)&&<div style={{fontSize:10.5,color:"var(--g500)"}}>{roleLabel(en.data)}</div>}
                     </div>
                   </div>
                 ))}

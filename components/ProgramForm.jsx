@@ -10,7 +10,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { PortalShell, uploadPortalFile } from "./PortalForm";
-import { PROGRAM_ROLES, PROGRAM_LINKS } from "../lib/programForm";
+import { PROGRAM_ROLES, PROGRAM_LINKS, OTHER_ROLE } from "../lib/programForm";
 
 const MAX_PHOTO = 25 * 1024 * 1024;
 
@@ -207,6 +207,11 @@ export default function ProgramForm({ token }) {
                     onClick={() => set("role", data.role === r ? "" : r)}>{r}</button>
                 ))}
               </div>
+              {data.role === OTHER_ROLE && (
+                <input className="pt-in" style={{ marginTop: 10 }} value={data.role_other || ""} maxLength={80}
+                  placeholder="What is it? (comedy, jewelry, prints...)" aria-label="What are you sharing?"
+                  onChange={(e) => set("role_other", e.target.value)} />
+              )}
             </div>
 
             <div className="pt-fg">
