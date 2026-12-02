@@ -2,6 +2,19 @@
 
 ---
 
+## 2026-12-02: "Something else" fill-in box, private event threads on Discord, Clyx, Bolo moved
+
+Merge `a2be562` (`program-role-other`: `10b6776` + `8e989cd`). Effort: low.
+
+- **Why:** Aalisha's Awestruck lineup has comedians and vendors, and "Something else" told us nothing about what they do.
+- **Program form + `/submit`:** picking "Something else" opens a box ("What is it? (comedy, jewelry, prints...)", 80 characters), saved as `role_other`. It's dropped when another role is picked. On `/submit` it saves in step 1 and is locked in step 2 like the role.
+- **Where it shows:** new `roleLabel()` in `lib/programForm.js` (re-exported by `lib/showcaseForm.js`) puts their words in place of "Something else" in the CRM Program bar, the Showcase queue, both alert emails and the Copy-as-text exports.
+- **Discord (no app code):** forum posts can't be private, so `#event-communications` is now a TEXT channel (1577740064396542076) with one private, staff-invite-only thread per event. Each participant gets a member overwrite (view, send in threads, attach, react; no channel posts, no new threads). First thread "Awestruck Show 12/13" with Aalisha, Nick Loud, Colin O'Brien, buddhababy323, Ishika, Ariel, PM (unconfirmed Pratima Mani) and Max. The old forum is `#event-communications-old`.
+- **Data:** `org_clyx` + `ind_margot` created after Max's intro call (Clyx = friendship app with 26,000 community hosts; Sprout has no budget, fit is host/venue); follow-up Wed 12/9 11:30am ET. Build a Bolo workshop (12/17) date removed by Max, set Pending, kept for rescheduling via its portal; checked off the Sprout HQ calendar.
+- **Verified:** build passes; sanitize and label logic tested on both forms. Neither form clicked through by Claude.
+
+---
+
 ## 2026-12-01: Giving Tuesday donor email + Quick Hit quotes and photos
 
 Merges `1dc789a` (`giving-tuesday-email`) + `f931b3d` (`body-button`). Effort: medium.
