@@ -1,8 +1,8 @@
 // POST /api/events/export
 //
 // One-click export of the events list to the Google Sheet "Sprout Events (CRM export)"
-// in the Team shared drive (CRM Exports folder). Signed-in staff only. Reads the CRM,
-// never writes to it; the Sheet is overwritten each time. Returns { url, events, nights }.
+// in the Team shared drive (CRM Exports folder), one row per night. Signed-in staff only. Reads the CRM,
+// never writes to it; the Sheet is overwritten each time. Returns { url, rows }.
 
 import { svc } from "@/lib/portalDb";
 import { requireStaff } from "@/lib/staffAuth";
@@ -55,9 +55,9 @@ export async function POST(req) {
 
     const origin = new URL(req.url).origin;
     const table = buildEventsExport({ events, contacts, orgs, portals, waiting, programCounts, signins, today: todayNY(), origin });
-    const { url } = await writeEventsSheet({ Events: table.events, Nights: table.nights });
+    const { url } = await writeEventsSheet({ Events: table });
 
-    return Response.json({ url, events: table.events.length - 1, nights: table.nights.length - 1 }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json({ url, rows: table.length - 1 }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     console.error("events export failed:", e?.message || e);
     return Response.json({ error: "Couldn't export to Google Sheets. Try again in a minute." }, { status: 502 });
