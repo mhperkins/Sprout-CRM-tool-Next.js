@@ -228,7 +228,7 @@ export default function GrantMetrics({ events = [], contacts = [], orgs = [], on
       ) : <>
         <div className="gm-kpis">
           <div className="gm-kpi"><b>{m.events}</b><span>Events held</span><small>{(partners ? "Sprout + partner" : "Run by Sprout") + (m.memberEvents ? ` · ${m.memberEvents} by members` : "")}</small></div>
-          <div className="gm-kpi"><b>{m.attendance.toLocaleString()}</b><span>Total attendance</span><small>{kiosk.loading ? "Reading the sign-in sheets…" : m.missing.length ? `${m.missing.length} events not counted yet` : "Every event counted"}{m.fromSheet.length > 0 && <> · {m.fromSheet.length} from {kiosk.folderUrl ? <a href={kiosk.folderUrl} target="_blank" rel="noopener noreferrer">sign-in sheets</a> : "sign-in sheets"}</>}</small></div>
+          <div className="gm-kpi"><b>{m.attendance.toLocaleString()}</b><span>Total attendance</span><small>Everyone in the space: events, rentals, space use · {kiosk.loading ? "Reading the sign-in sheets…" : m.missing.length ? `${m.missing.length} nights not counted yet` : "Every night counted"}{m.fromSheet.length > 0 && <> · {m.fromSheet.length} from {kiosk.folderUrl ? <a href={kiosk.folderUrl} target="_blank" rel="noopener noreferrer">sign-in sheets</a> : "sign-in sheets"}</>}</small></div>
           <div className="gm-kpi"><b>{m.unique}</b><span>Unique people</span><small>On event lists in the CRM</small></div>
           <div className="gm-kpi"><b>{m.repeatRate}%</b><span>Came back</span><small>{m.repeat} of {m.unique} at 2+ events</small></div>
           <div className="gm-kpi"><b>{m.firstTimers}</b><span>First-timers</span><small>From Outcomes tiles</small></div>
