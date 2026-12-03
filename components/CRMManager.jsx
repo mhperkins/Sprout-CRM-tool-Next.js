@@ -4876,6 +4876,10 @@ function EventDetailPage({event,allEvents,contacts,onBack,onDelete,onUpdateEvent
                     <option value="partner">Hosted by: Partner</option>
                     <option value="rental">Hosted by: Rental</option>
                   </select>
+                  <select className="evb-sel" aria-label="Type" value={event.kind||"event"} onChange={e=>setField({kind:e.target.value},"Type saved ✓")}>
+                    <option value="event">Type: Event</option>
+                    <option value="space_use">Type: Space use</option>
+                  </select>
                   {rec?.frequency&&<span className="evb-rec">{recurrenceSummary(event)}</span>}
                 </div>
                 <div className="evb-line">
@@ -5121,7 +5125,7 @@ function EventsView({events,contacts,orgs,onUpdate,onEventChanged,onDelete,showT
     setExporting(false);
     if(r.error){ if(win) win.close(); showToast(r.error,"err"); return; }
     if(win) win.location.href=r.url; else window.open(r.url,"_blank");
-    showToast(`Exported ${r.events} events and ${r.nights} nights to Google Sheets ✓`);
+    showToast(`Exported ${r.rows} rows to Google Sheets ✓`);
   };
   const [viewMode,setViewMode]=useState(()=>{ try{ return localStorage.getItem("sprout_evt_view")||"calendar"; }catch{ return "calendar"; } });
   const setView=(m)=>{ setViewMode(m); try{ localStorage.setItem("sprout_evt_view",m); }catch{} };
