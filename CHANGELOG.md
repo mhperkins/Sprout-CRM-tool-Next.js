@@ -2,6 +2,20 @@
 
 ---
 
+## 2026-12-03: Events → Export to Google Sheet
+
+Merge `3ee4038` (`events-sheet-export`: `ea542ca`). Effort: medium.
+
+- **Why:** Max needs the events list as a Google Sheet, a high-level view to share and scan.
+- **Button:** "Export to Google Sheet" on the Events page header. One click refreshes ONE Sheet, "Sprout Events (CRM export)", in the Team shared drive (new "CRM Exports" folder) and opens it. Not live: each click overwrites it.
+- **Events tab:** one row per event, every status, newest first: status, Hosted by, date, repeats, times, location, host + email + phone, organization, nights held, attendance and first-timer totals, rental fees and paid, dates waiting for approval, host portal link, CRM id.
+- **Nights tab:** one row per night held (repeating series one row per date), with attendance and its source (typed, else door sign-ins, same rule as Grant Metrics), first-timers, emails, artists, members, dues, rental fee and paid.
+- **Left out by Max's call:** people, checklist, bookings detail, description/notes/recap.
+- **Files:** `lib/eventsExport.js`, `lib/eventsSheet.js`, `app/api/events/export/route.js`, `exportEventsToSheet` in `lib/services.js`; `lib/googleDrive.js` exports its folder helpers. Uses hello@'s existing Drive token; read-only on the CRM.
+- **Verified:** two runs against live data (31 events, 58 nights) wrote the same file; tabs read back; build passes. Button not clicked by Claude (login wall).
+
+---
+
 ## 2026-12-02: "Something else" fill-in box, private event threads on Discord, Clyx, Bolo moved
 
 Merge `a2be562` (`program-role-other`: `10b6776` + `8e989cd`). Effort: low.
