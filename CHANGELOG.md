@@ -2,6 +2,15 @@
 
 ---
 
+## 2026-12-03 (later): Export one row per night, Space use type, attendance counts everyone in the space
+
+Merge `9b6dee5` (`space-use-export`: `bdbafb4`, `bc410db`). Effort: medium.
+
+- **Why:** Max wanted every night listed on its own row, rehearsals kept apart from events, and grant attendance to show everyone who used the space.
+- **Export:** one Events tab, one row per night (repeating series through today + 90 days); no Repeats column; the Nights tab is removed on the next export.
+- **Space use:** new event Type (`kind: space_use`, JSONB-only) picked in the event page header. A space-use series is one row in the export with its date range, session count and totals.
+- **Grant Metrics:** attendance, first-timers and missing headcounts now count every night held in the space (events, rentals, space use). Events held stays community events only. Since 5/1: 538 → 853.
+
 ## 2026-12-03: Events → Export to Google Sheet
 
 Merge `3ee4038` (`events-sheet-export`: `ea542ca`). Effort: medium.
