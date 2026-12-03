@@ -53,6 +53,7 @@ import {
   removeBookingSlot,
   decideBookingSlots,
   fetchEventSlots,
+  exportEventsToSheet,
 } from "../lib/services";
 import { shortDate as slotDate, timeRange as slotTimes } from "../lib/booking";
 import { programLinks, programToText, roleLabel } from "../lib/programForm";
@@ -5109,6 +5110,19 @@ function EventDetailPage({event,allEvents,contacts,onBack,onDelete,onUpdateEvent
 function EventsView({events,contacts,orgs,onUpdate,onEventChanged,onDelete,showToast,onUpdateContacts,pendingEvent,onPendingEventConsumed,portals={},onCreatePortal,onRotatePortal,onRemovePortal,onRefreshPortals,onSavePortalAnswer}) {
   const [search,setSearch]=useState("");
   const [fStatus,setFStatus]=useState("all");
+  const [exporting,setExporting]=useState(false);
+  // Refreshes the one "Sprout Events (CRM export)" Sheet, then opens it. The tab opens
+  // before the request (inside the click) so pop-up blockers allow it.
+  const exportSheet=async()=>{
+    if(exporting) return;
+    setExporting(true);
+    const win=window.open("about:blank","_blank");
+    const r=await exportEventsToSheet();
+    setExporting(false);
+    if(r.error){ if(win) win.close(); showToast(r.error,"err"); return; }
+    if(win) win.location.href=r.url; else window.open(r.url,"_blank");
+    showToast(`Exported ${r.events} events and ${r.nights} nights to Google Sheets ✓`);
+  };
   const [viewMode,setViewMode]=useState(()=>{ try{ return localStorage.getItem("sprout_evt_view")||"calendar"; }catch{ return "calendar"; } });
   const setView=(m)=>{ setViewMode(m); try{ localStorage.setItem("sprout_evt_view",m); }catch{} };
   const [calMonth,setCalMonth]=useState(()=>new Date().toISOString().slice(0,7)); // YYYY-MM
@@ -5224,6 +5238,7 @@ function EventsView({events,contacts,orgs,onUpdate,onEventChanged,onDelete,showT
             const bookLink=`${window.location.origin}/book`;
             try{ navigator.clipboard.writeText(bookLink); showToast("Hosting form link copied ✓ "+bookLink); }catch{ showToast("Copy failed: "+bookLink,"err"); }
           }}>Share hosting form</button>
+          <button className="btn btn-ghost" onClick={exportSheet} disabled={exporting} title="Refreshes the Sprout Events Google Sheet and opens it">{exporting?"Exporting…":"Export to Google Sheet"}</button>
           <button className="btn btn-blk" onClick={addNewEvent}>+ Add event</button>
         </div>
       </div>
