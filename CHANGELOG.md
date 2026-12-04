@@ -2,6 +2,14 @@
 
 ---
 
+## 2026-12-04: Events export Sheet layout
+
+Merge `9131e9b` (`sheet-format`: `112f71f`). Effort: low.
+
+- **Why:** Max wanted the exported Sheet easy to read: filterable columns and a way to hide some.
+- **What:** every export sets a filter on each header, freezes the header and Date/Day/Event, stripes rows, colors Status and unpaid rentals, formats money columns, and adds +/- column groups (each group's first column stays visible because Sheets merges touching groups; Admin starts folded).
+- **Verified:** two live exports read back; build passes.
+
 ## 2026-12-03 (later): Export one row per night, Space use type, attendance counts everyone in the space
 
 Merge `9b6dee5` (`space-use-export`: `bdbafb4`, `bc410db`). Effort: medium.

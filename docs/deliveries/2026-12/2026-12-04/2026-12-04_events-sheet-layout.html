@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery · Events Sheet layout · 2026-12-04</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+:root{--ink:#030000;--paper:#F7F7F6;--acid:#C6C902;--banana:#FAD100;--fuchsia:#E10098;--cyan:#73C4D6;--grey:#8a8a86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lato,system-ui,sans-serif;background:var(--ink);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.slide{width:100%;max-width:1120px;background:var(--ink);border:1px solid #222;border-radius:14px;overflow:hidden}
+.top{padding:36px 40px 26px;border-bottom:4px solid var(--acid)}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--acid);font-weight:900}
+h1{font-size:38px;font-weight:900;margin:10px 0 12px;line-height:1.15}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:12px;font-weight:900;padding:6px 12px;border-radius:999px;background:#1a1a1a;border:1px solid #333}
+.badge.hash{background:var(--banana);color:var(--ink);border:0}
+.badge.branch{background:var(--cyan);color:var(--ink);border:0}
+.badge.eff{background:var(--fuchsia);border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:28px 40px}
+.card{background:#111;border-radius:10px;padding:20px;border-left:6px solid var(--cyan)}
+.card.f{border-color:var(--fuchsia)}.card.a{border-color:var(--acid)}.card.b{border-color:var(--banana)}
+.card .ic{font-size:26px}
+.card h3{font-size:16px;font-weight:900;margin:8px 0 8px}
+.card p,.card li{font-size:14px;line-height:1.55;color:#d6d6d3}
+.card ul{padding-left:18px}
+.files{padding:0 40px 30px}
+.files h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+.files code{display:inline-block;font-size:12px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:6px;padding:5px 9px;margin:0 6px 6px 0;color:#eee}
+.foot{padding:16px 40px;background:#0b0b0b;font-size:12px;color:var(--grey);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top">
+    <div class="eyebrow">Sprout CRM · Delivered 2026-12-04</div>
+    <h1>Events export: filters, colors and folding column groups</h1>
+    <div class="meta">
+      <span class="badge hash">merge 9131e9b</span>
+      <span class="badge hash">112f71f</span>
+      <span class="badge branch">main · pushed</span>
+      <span class="badge eff">Effort: low</span>
+      <span class="badge">+72 / −7 · 1 file</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="ic">🔎</div><h3>Filter every column</h3><p>A dropdown on each header. Header row plus Date, Day and Event stay put when you scroll.</p></div>
+    <div class="card f"><div class="ic">🎨</div><h3>Colors that read fast</h3><p>Status: Upcoming blue, Completed grey, Pending yellow, Cancelled pink. Unpaid rentals in red. Money as dollars. Striped rows.</p></div>
+    <div class="card a"><div class="ic">➕</div><h3>Fold columns with +/−</h3><p>Start, Host, Attendance, Rental fee and Dates waiting stay visible; the rest of each group folds. Admin starts folded.</p></div>
+    <div class="card b"><div class="ic">✅</div><h3>Verified</h3><ul><li>Two live exports read back</li><li>One Events tab, Nights gone</li><li>Build passes</li><li>Live Sheet already formatted</li></ul></div>
+  </div>
+  <div class="files">
+    <h4>Files</h4>
+    <code>lib/eventsSheet.js</code>
+  </div>
+  <div class="foot"><span>Rebuilt from scratch on every export</span><span>Sheets merges touching column groups, so each group keeps a visible lead column</span></div>
+</div>
+</body>
+</html>
