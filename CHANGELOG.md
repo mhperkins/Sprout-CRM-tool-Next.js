@@ -2,6 +2,15 @@
 
 ---
 
+## 2026-12-07: Event date edits now have a path onto Google Calendar
+
+Merge `8191425` (`cal-sync-own-date`: `124fee2`). Effort: diagnose medium / fix low.
+
+- **Bug:** Max moved The Intention Circle: A Vision Board Party from 12/12 to Thu 1/7, 6 to 9pm, and Google never got the new date. The Dates bar "This event" fields only change the CRM. Only booking dates with a linked calendar entry sync, and this event had none.
+- **Data fix:** approved the event onto the Program Calendar for 1/7, 6 to 9pm. It is now a linked booking date, so later edits move it on Google. No host email.
+- **Code fix:** an upcoming one-time event with a date and times but no linked calendar entry shows a "Not linked to the Sprout calendar" note with an **Add to the Sprout calendar** button (same path as Approve).
+- Build passes. Not clicked through by Claude (login wall).
+
 ## 2026-12-04: Events export Sheet layout
 
 Merge `9131e9b` (`sheet-format`: `112f71f`). Effort: low.
