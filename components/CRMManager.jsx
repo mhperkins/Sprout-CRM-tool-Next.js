@@ -67,6 +67,7 @@ import { EventGalleryPanel } from "./GalleryEntries";
 import { GuestMediaPanel, groupSends, senderLabel } from "./GuestMediaPanel";
 import { pieceLine } from "../lib/galleryForm";
 import GrantMetrics from "./GrantMetrics";
+import GrantsSection from "./grants/GrantsSection";
 import MembersView from "./MembersView";
 import SurveyView from "./SurveyView";
 import OutreachPage from "./OutreachPage";
@@ -1495,6 +1496,7 @@ function EventDetail({event,contacts,onClose,onUpdate,onOpenFull,onContactClick,
 const NAV_GROUPS = {
   people:   [{id:"contacts",label:"Contacts"},{id:"orgs",label:"Organizations"},{id:"members",label:"Members"}],
   inbox:    [{id:"inbox",label:"Email"},{id:"showcase",label:"Submissions"},{id:"interest",label:"Get Involved"}],
+  grantwork:[{id:"gfinder",label:"Finder"},{id:"gfunders",label:"Funders"},{id:"gpipeline",label:"Pipeline"},{id:"grules",label:"Rules"}],
   impact:   [{id:"grants",label:"Grant Metrics"},{id:"survey",label:"Surveys"}],
   settings: [{id:"settings",label:"Organization"},{id:"import",label:"Import JSON"}],
 };
@@ -1535,6 +1537,7 @@ function Sidebar({view,setView,contacts,events,profile,onQuickLog,onCollapse,inb
     {id:"events",label:"Events",icon:"🗓"},
     {id:"inbox",label:"Inbox",icon:"📥",badge:inboxCount>0?inboxCount:null},
     {id:"outreach",label:"Outreach",icon:"📣"},
+    {id:"grantwork",label:"Grants",icon:"🌱"},
     {id:"impact",label:"Impact",icon:"📈"},
     {id:"newsletter",label:"Newsletter",icon:"📰"},
     {id:"settings",label:"Settings",icon:"⚙"},
@@ -5754,6 +5757,7 @@ if (dbError) return (
 {view==="contacts"&&<ContactsView contacts={contacts} orgs={orgs} events={events} onUpdate={saveContacts} onDelete={deleteContact} onUpdateEvents={saveEvents} showToast={showToast} pendingDetail={pendingDetail} onPendingDetailConsumed={clearPendingDetail} setView={setView}/>}
         {view==="orgs"&&<OrgsView orgs={orgs} contacts={contacts} onUpdate={saveOrgs} onDelete={deleteOrg} showToast={showToast}/>}
 {view==="events"&&<EventsView events={events} contacts={contacts} orgs={orgs} onUpdate={saveEvents} onEventChanged={(rec)=>setEvents(prev=>prev.some(e=>e.id===rec.id)?prev.map(e=>e.id===rec.id?rec:e):[...prev,rec])} onDelete={deleteEvent} showToast={showToast} onUpdateContacts={(c)=>saveContacts(contacts.map(x=>x.id===c.id?c:x))} pendingEvent={pendingEvent} onPendingEventConsumed={clearPendingEvent} portals={portals} onCreatePortal={makePortal} onRotatePortal={rotatePortal} onRemovePortal={removePortal} onRefreshPortals={refreshPortals} onSavePortalAnswer={savePortalAnswer}/>}
+        {["gfinder","gfunders","gpipeline","grules"].includes(view)&&<GrantsSection tab={view} setView={setView} events={events} contacts={contacts} orgs={orgs} profile={profile} showToast={showToast}/>}
         {view==="grants"&&<GrantMetrics events={events} contacts={contacts} orgs={orgs} onUpdateEvent={saveOneEvent} profile={profile} openEvent={openEvent} showToast={showToast} setView={setView}/>}
         {view==="survey"&&<SurveyView events={events} contacts={contacts} orgs={orgs} openContact={openContact} showToast={showToast} start={surveyStart}/>}
         {view==="members"&&<MembersView contacts={contacts} orgs={orgs} onSaveContact={saveOneContact} onSaveOrg={saveOneOrg} openContact={openContact} showToast={showToast}/>}

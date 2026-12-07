@@ -4,8 +4,9 @@
 // the next check retries.
 //
 // Monday overview: Monday from 8am. Today and tomorrow: every day from 9am, with a
-// "Waiting on you" list of unanswered email (lib/inboxWatch.js). Skipped only when both
-// days are empty on the Sprout calendar AND nobody is waiting.
+// "Waiting on you" list of unanswered email (lib/inboxWatch.js) and a Grants list
+// (lib/grantsDigest.js). Skipped only when both days are empty on the Sprout calendar,
+// nobody is waiting, and Grants has nothing to show.
 //
 // Also: /submit reminders. Anyone who stopped after step 1 gets one email on day 3 and
 // one on day 14, sent between 10am and 8pm New York time. Each is claimed before it
@@ -22,6 +23,7 @@ import { dueReminders, claimReminder, releaseReminder } from "@/lib/showcaseDb";
 import { fetchSproutEvents } from "@/lib/googleCalendar";
 import { buildMondayOverview, buildTodayTomorrow, DAY_BOARD_TO } from "@/lib/dayBoardSummary";
 import { fetchWaiting } from "@/lib/inboxWatch";
+import { fetchGrantDigest } from "@/lib/grantsDigest";
 import { etParts, addDays, weekdayIndex } from "@/lib/dayBoard";
 
 export const runtime = "nodejs";
@@ -120,8 +122,18 @@ export async function POST(req) {
           waiting = null;
         }
         out.waiting = waiting === null ? "check failed" : waiting.length;
-        out.daily = events.length || waiting?.length
-          ? await sendOnce("daily", now.date, () => buildTodayTomorrow(now.date, todayEvents, tomorrowEvents, waiting))
+        // Same for Grants: a failed check shows a note and never blocks the email.
+        let grants;
+        try {
+          grants = await fetchGrantDigest(now.date);
+        } catch (e) {
+          console.error("grants check failed:", e?.message || e);
+          grants = null;
+        }
+        const grantsDue = grants && (grants.review.length || grants.deadlines.length || grants.cycles.length);
+        out.grants = grants === null ? "check failed" : { review: grants.review.length, deadlines: grants.deadlines.length };
+        out.daily = events.length || waiting?.length || grantsDue
+          ? await sendOnce("daily", now.date, () => buildTodayTomorrow(now.date, todayEvents, tomorrowEvents, waiting, Date.now(), grants))
           : "nothing today or tomorrow";
       }
     } else {
