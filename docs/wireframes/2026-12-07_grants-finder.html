@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grants Wireframe</title>
+<meta name="claude:search" content="A grey-box wireframe of a Grants section inside a nonprofit CRM: a finder that scores new grant openings, funder records with yearly cycles, a deadline pipeline, and a writing workspace with a Claude chat. Clickable tabs and state switches show typical, empty and overloaded views, with a lean and a full version.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE: plain working wireframe, structure only, no polish.
+   IDEA: the CRM shell in grey boxes, same as the earlier Sprout wireframes.
+   PICTURE: each frame is the app itself, clickable tabs and state switches.
+   COLOUR and TYPE: greys plus the CRM's cyan for "on" and fuchsia for alerts; Lato.
+   LAYOUT: stacked frames, one per screen and state, notes in yellow beside them. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f3f1,#141413);--fg:light-dark(#1d1c1a,#ecebe7);--dim:light-dark(#6d6b66,#a19f99);
+  --line:light-dark(#d6d5d0,#34332f);--box:light-dark(#e6e5e1,#262522);--box2:light-dark(#d9d8d3,#302f2b);
+  --panel:light-dark(#fff,#1c1b19);--side:light-dark(#1d1c1a,#0b0b0a);--on:#73C4D6;--hot:#E10098;--ok:#2f8f4e;
+  --note:light-dark(#fff6c7,#3a3313);--note-fg:light-dark(#4a3b00,#f3e3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(16px,4vw) 60px;display:flex;flex-direction:column;gap:30px}
+h1{font-size:30px;font-weight:900;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:19px;font-weight:900;margin:0}
+.lede{color:var(--dim);max-width:72ch;margin:8px 0 0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto}
+.links a{color:var(--fg);background:var(--box);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700}
+.links a:focus-visible,button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.tag{display:inline-block;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;background:var(--box2)}
+.tag.rec{background:var(--on);color:#06262d}.tag.hot{background:var(--hot);color:#fff}.tag.ok{background:var(--ok);color:#fff}
+.fhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}
+.fhd p{margin:0;color:var(--dim);flex-basis:100%;max-width:80ch}
+.note{background:var(--note);color:var(--note-fg);border-radius:8px;padding:12px 14px;font-size:13px;max-width:84ch;margin-top:10px}
+.note b{font-weight:900}.note ul{margin:4px 0 0;padding-left:18px}
+.shell{display:grid;grid-template-columns:170px minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.sb{background:var(--side);color:#e9e8e4;padding:12px 0;display:flex;flex-direction:column;gap:1px;font-size:13px}
+.sb b{padding:0 14px 10px;font-weight:900}
+.sb span{padding:6px 14px;border-left:3px solid transparent;color:#c9c7c2}
+.sb span.on{border-left-color:var(--on);background:#ffffff14;color:#fff;font-weight:700}
+.pg{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pgh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pgh h3{margin:0 auto 0 0;font-size:20px;font-weight:900}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button,.seg button{all:unset;cursor:pointer;padding:8px 12px;font-size:13px;font-weight:700;color:var(--dim);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--fg);border-bottom-color:var(--on)}
+.seg{display:inline-flex;gap:2px;background:var(--box);border-radius:8px;padding:3px}
+.seg button{border:0;border-radius:6px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center}
+.seg button.on{background:var(--panel);color:var(--fg)}
+.btn{all:unset;cursor:pointer;background:var(--box2);padding:8px 14px;border-radius:7px;font-weight:700;font-size:13px;min-height:20px;text-align:center}
+.btn.pri{background:var(--fg);color:var(--panel)}.btn.sm{padding:5px 10px;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--dim);font-size:12px}
+.card{border:1px solid var(--line);border-radius:9px;padding:12px 14px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.score{width:54px;height:54px;border-radius:8px;background:var(--box2);display:grid;place-items:center;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.score.hi{background:var(--on);color:#06262d}
+.card h4{margin:0;font-size:15px;font-weight:900}
+.card .meta{color:var(--dim);font-size:12px}
+.card .angle{font-size:13px;margin-top:4px}
+.card .act{display:flex;flex-direction:column;gap:6px}
+.dismiss{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--box);border-radius:7px;padding:8px}
+.dismiss input{flex:1 1 220px;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+.chip{font-size:11px;font-weight:700;background:var(--box);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.empty{border:2px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.box{background:var(--box);border-radius:8px;padding:12px}
+.box h5{margin:0 0 6px;font-size:12px;font-weight:900;color:var(--dim)}
+.cyc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:6px}
+.cyc i{font-style:normal;font-size:10px;text-align:center;padding:6px 0;background:var(--box2);border-radius:3px;color:var(--dim)}
+.cyc i.open{background:var(--on);color:#06262d;font-weight:900}.cyc i.due{background:var(--hot);color:#fff;font-weight:900}.cyc i.now{outline:2px solid var(--fg)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--dim);font-size:11px;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck{display:flex;gap:8px;font-size:13px;padding:3px 0}.ck b{width:16px;flex:none}
+.steps{display:flex;flex-wrap:wrap;gap:4px}
+.steps span{flex:1 1 90px;text-align:center;font-size:12px;font-weight:700;padding:7px 4px;background:var(--box);border-radius:6px;color:var(--dim)}
+.steps span.done{background:var(--box2);color:var(--fg)}.steps span.on{background:var(--on);color:#06262d}
+.q{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.q .qh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.q .qh b{margin-right:auto}
+.draft{background:var(--box);border-radius:6px;padding:10px;margin-top:6px;font-size:13px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{border-radius:8px;padding:8px 10px;font-size:13px;max-width:92%}
+.msg.me{background:var(--box2);align-self:flex-end}.msg.cl{background:var(--box);align-self:flex-start}
+.full-only[hidden]{display:none}
+@media(max-width:760px){.shell{grid-template-columns:minmax(0,1fr)}.sb{flex-direction:row;flex-wrap:wrap;padding:8px}.sb b{display:none}.sb span{border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.sb span.on{border-bottom-color:var(--on)}.grid2{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:46px minmax(0,1fr)}.card .act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.score{width:46px;height:46px;font-size:17px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim);font-size:12px}.stack td.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Grants: Finder, Funders, Pipeline, Workspace</h1>
+  <p class="lede">A new sidebar item in the CRM, built from scratch on the Career Desk model. The funder is the lasting record; each year's application window is an opening under it. Grey boxes only: this settles what is on each screen and in what order.</p>
+  <div class="row" style="margin-top:12px">
+    <span class="muted">Version:</span>
+    <div class="seg" id="ver"><button class="on" data-v="full">Full (recommended)</button><button data-v="lean">Lean</button></div>
+    <span class="muted" id="verNote">Full adds the Funders tab, yearly cycles and editable rules.</span>
+  </div>
+  <p class="muted" style="margin-top:8px">Sample content: scores, amounts, dates and reasons are illustrative. Funder names come from the 9 grants already in the database.</p>
+</header>
+<nav class="links" aria-label="Screens">
+  <a href="#f-finder">1 Finder</a><a href="#f-funder" class="full-only">2 Funder record</a><a href="#f-pipeline">3 Pipeline</a><a href="#f-work">4 Workspace</a><a href="#f-rules" class="full-only">5 Rules</a><a href="#f-calls">Your calls</a>
+</nav>
+
+<!-- 1 FINDER -->
+<section id="f-finder">
+  <div class="fhd"><h2>1 · Finder</h2><span class="tag rec">Opens here</span>
+    <p>Career Desk's Leads loop. A scan checks watched funders and Claude web searches, drops obvious misses by rule for free, has Claude score what's left, and checks every link live. You Track, Watch or Dismiss each card. A dismissal needs a reason; reasons go into the next scoring round.</p></div>
+  <div class="shell">
+    <nav class="sb"><b>Sprout CRM</b><span>Day Board</span><span>People</span><span>Events</span><span>Inbox</span><span>Outreach</span><span class="on">Grants</span><span>Impact</span><span>Newsletter</span><span>Settings</span></nav>
+    <div class="pg">
+      <div class="tabs" data-jump><button class="on" data-to="f-finder">Finder</button><button data-to="f-funder" class="full-only">Funders</button><button data-to="f-pipeline">Pipeline</button></div>
+      <div class="pgh"><h3>Finder</h3><span class="muted">Last scan Mon 12/7, 9:02am · 41 funders watched</span><button class="btn pri">Scan now</button></div>
+      <div class="row">
+        <div class="seg" id="fTabs"><button class="on" data-s="typ">To review (4)</button><button data-s="empty">Empty</button><button data-s="many">Too much (38)</button></div>
+        <span class="muted">Also: <u>Filtered out by rule (17)</u> · <u>Dismissed (6)</u> · <u>Waiting for scoring (2)</u></span>
+      </div>
+      <div id="fBody"></div>
+    </div>
+  </div>
+  <div class="note"><b>Why this order:</b> score first so the best fit reads at a glance, then the angle Claude would pitch, then the facts. <b>"Link checked live"</b> shows the date the tool opened the application page itself, never a link from memory. <b>Track</b> creates the opening in Pipeline; <b>Watch funder</b> adds it to the scan list without an opening yet.</div>
+</section>
+
+<!-- 2 FUNDER -->
+<section id="f-funder" class="full-only">
+  <div class="fhd"><h2>2 · Funder record</h2><span class="tag">Full only</span>
+    <p>The funder is the CRM organization (category Funder), with a Grants panel. The 12-month strip shows when it opens and when it's due, so a February cycle shows up in December, not after the deadline.</p></div>
+  <div class="shell">
+    <nav class="sb"><b>Sprout CRM</b><span>Day Board</span><span>People</span><span>Events</span><span>Inbox</span><span>Outreach</span><span class="on">Grants</span><span>Impact</span><span>Newsletter</span><span>Settings</span></nav>
+    <div class="pg">
+      <div class="tabs" data-jump><button data-to="f-finder">Finder</button><button class="on" data-to="f-funder">Funders</button><button data-to="f-pipeline">Pipeline</button></div>
+      <div class="pgh"><h3>New York Foundation</h3><span class="chip">Watched</span><span class="chip">Fit 82</span><button class="btn">Open in People</button><button class="btn pri">Start this year's application</button></div>
+      <div class="grid2">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="box"><h5>Yearly cycle</h5>
+            <div class="cyc"><i>Jan</i><i class="due">Feb</i><i class="due">Mar</i><i>Apr</i><i>May</i><i>Jun</i><i>Jul</i><i>Aug</i><i>Sep</i><i>Oct</i><i class="open">Nov</i><i class="open now">Dec</i></div>
+            <p class="muted" style="margin:6px 0 0">Open now · Letter of inquiry due Mon 3/2/2027 · Reminder set for 2/1 on the Day Board</p></div>
+          <div class="box"><h5>What they fund</h5>Grassroots community organizing in NYC; general operating support; groups early in their life. Award size and renewal terms come from their site, checked live at each scan.</div>
+          <div class="box"><h5>Openings</h5>
+            <table class="stack"><thead><tr><th>Cycle</th><th>Status</th><th>Due</th><th class="n">Asked</th></tr></thead><tbody>
+              <tr><td data-l="Cycle">2027 General Grants</td><td data-l="Status">Not started</td><td data-l="Due">3/2/2027</td><td class="n" data-l="Asked">$45,000</td></tr>
+              <tr><td data-l="Cycle">2026 General Grants</td><td data-l="Status">Not applied</td><td data-l="Due">3/2/2026</td><td class="n" data-l="Asked">-</td></tr>
+            </tbody></table></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="box"><h5>Eligibility vs Sprout (from the org profile)</h5>
+            <div class="ck"><b>✓</b>501(c)(3) in New York City</div>
+            <div class="ck"><b>✓</b>Budget under their size limit</div>
+            <div class="ck"><b>?</b>"Organizing" focus: needs the social-health angle framed as community building</div>
+            <div class="ck"><b>✓</b>No prior grant from them</div></div>
+          <div class="box"><h5>People at the funder</h5>Program officer (CRM contact) · last touch none · <u>+ Link a contact</u></div>
+          <div class="box"><h5>Research brief</h5>Not written yet · <u>Ask Claude for a brief</u> (uses the Funder Brief rules: what they funded, who they funded, how they talk)</div>
+          <div class="box"><h5>Notes</h5>From the Finder: "Strong NYC grassroots match; frame Sprout as a third place that builds neighborhood ties."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PIPELINE -->
+<section id="f-pipeline">
+  <div class="fhd"><h2>3 · Pipeline</h2><p>Every opening you're tracking, by deadline. The 9 existing grants move here; 7 have passed deadlines and land under Missed so nothing is lost. In the Full version an "Opening soon" group lists watched funders whose cycle opens in the next 90 days.</p></div>
+  <div class="shell">
+    <nav class="sb"><b>Sprout CRM</b><span>Day Board</span><span>People</span><span>Events</span><span>Inbox</span><span>Outreach</span><span class="on">Grants</span><span>Impact</span><span>Newsletter</span><span>Settings</span></nav>
+    <div class="pg">
+      <div class="tabs" data-jump><button data-to="f-finder">Finder</button><button data-to="f-funder" class="full-only">Funders</button><button class="on" data-to="f-pipeline">Pipeline</button></div>
+      <div class="pgh"><h3>Pipeline</h3><span class="muted">2 active · $95,000 asked · next due 3/1</span></div>
+      <table class="stack"><thead><tr><th>Funder · opening</th><th>Stage</th><th>Due</th><th class="n">Ask</th><th>Next step</th></tr></thead><tbody>
+        <tr><td colspan="5" data-l="" style="font-weight:900;background:var(--box)">Active</td></tr>
+        <tr><td data-l="Opening"><u>NY Women's Foundation</u> · Early Investment Grant</td><td data-l="Stage">Strategy</td><td data-l="Due"><span class="tag hot">84 days</span> 3/1/27</td><td class="n" data-l="Ask">$50,000</td><td data-l="Next">Sign off the one-sheet</td></tr>
+        <tr><td data-l="Opening"><u>New York Foundation</u> · General Grants 2027</td><td data-l="Stage">Not started</td><td data-l="Due">3/2/27</td><td class="n" data-l="Ask">$45,000</td><td data-l="Next">Fill the intake</td></tr>
+        <tr class="full-only"><td colspan="5" data-l="" style="font-weight:900;background:var(--box)">Opening soon (watched funders)</td></tr>
+        <tr class="full-only"><td data-l="Funder">Awesome Foundation NYC</td><td data-l="Stage">Monthly</td><td data-l="Due">12/31</td><td class="n" data-l="Ask">$1,000</td><td data-l="Next">Track this month's?</td></tr>
+        <tr><td colspan="5" data-l="" style="font-weight:900;background:var(--box)">Submitted · Decided</td></tr>
+        <tr><td colspan="5" class="muted" data-l="">None yet. Submitted openings wait here with a "check back" date; decisions record amount awarded and the funder's words.</td></tr>
+        <tr><td colspan="5" data-l="" style="font-weight:900;background:var(--box)">Missed (7) · <u>show</u></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="note"><b>Empty state:</b> "No openings yet. Run a scan in Finder, or Track a funder you already know." with a Scan button. <b>Too much:</b> groups stay collapsed past 10 rows with a count.</div>
+</section>
+
+<!-- 4 WORKSPACE -->
+<section id="f-work">
+  <div class="fhd"><h2>4 · Grant workspace</h2><p>Career Desk's per-application desk. A strip runs Intake → Strategy → Draft → Sign off. Questions on the left keep every saved version; Claude sits on the right and can see the funder, the brief, the org profile and Grant Metrics. Sign off saves a Word copy.</p></div>
+  <div class="shell">
+    <nav class="sb"><b>Sprout CRM</b><span>Day Board</span><span>People</span><span>Events</span><span>Inbox</span><span>Outreach</span><span class="on">Grants</span><span>Impact</span><span>Newsletter</span><span>Settings</span></nav>
+    <div class="pg">
+      <div class="pgh"><h3>NY Women's Foundation · Early Investment</h3><span class="muted">Due 3/1/2027 · $50,000</span><button class="btn">Funder</button><button class="btn pri">Sign off → Word</button></div>
+      <div class="steps"><span class="done">Intake ✓</span><span class="on">Strategy</span><span>Draft 0 of 6</span><span>Sign off</span></div>
+      <div class="grid2">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="box"><h5>Strategy one-sheet (draft)</h5>Lead with women-led: both co-founders. Frame the ask as general operating for the Bushwick space. Proof: 853 people in the space since 5/1, 40 community events. Risk: they favor groups with a paid organizer; say who runs programs. <u>Edit</u> · <u>Sign off</u></div>
+          <div class="q"><div class="qh"><b>1. Describe your organization's mission and work.</b><span class="muted">0 / 1,500</span></div><div class="draft muted">Waits for the one-sheet sign-off, then Claude drafts from it.</div></div>
+          <div class="q"><div class="qh"><b>2. How do you measure impact?</b><span class="muted">0 / 1,000</span><button class="btn sm">Insert Grant Metrics numbers</button></div><div class="draft muted">Empty</div></div>
+          <div class="muted">+4 more questions · <u>Add question</u> · <u>Versions (0)</u></div>
+        </div>
+        <div class="box chat">
+          <h5>Claude</h5>
+          <div class="msg cl">Their recent grantees lean toward small, women-led groups. I would lead with the co-founders and the space.</div>
+          <div class="msg me">Use the Floorwork rehearsals as a "residency" example?</div>
+          <div class="msg cl">Yes, but call it space use, not a residency: they ask for honest program names. Want me to add it to the one-sheet?</div>
+          <div class="row" style="margin-top:auto"><input aria-label="Message Claude" style="flex:1;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)" placeholder="Ask about this application…"><button class="btn pri">Send</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Lean cuts</b> the Strategy step (straight from Intake to Draft) and the Word copy (Copy text instead). <b>Kept in both:</b> per-question versions, ✨ Polish, Insert Grant Metrics numbers.</div>
+</section>
+
+<!-- 5 RULES -->
+<section id="f-rules" class="full-only">
+  <div class="fhd"><h2>5 · Rules (Finder settings)</h2><span class="tag">Full only</span><p>The free filter that runs before Claude scores anything. Editing a rule re-checks what was filtered, so loosening one brings cards back; nothing is ever deleted.</p></div>
+  <div class="shell">
+    <nav class="sb"><b>Sprout CRM</b><span>Day Board</span><span>People</span><span>Events</span><span>Inbox</span><span>Outreach</span><span class="on">Grants</span><span>Impact</span><span>Newsletter</span><span>Settings</span></nav>
+    <div class="pg">
+      <div class="pgh"><h3>Finder rules</h3><button class="btn">Re-check filtered</button></div>
+      <table class="stack"><thead><tr><th>Rule</th><th>Setting</th><th class="n">Filtered last scan</th></tr></thead><tbody>
+        <tr><td data-l="Rule">Where</td><td data-l="Setting">NYC, New York State, or national open to NYC</td><td class="n" data-l="Filtered">6</td></tr>
+        <tr><td data-l="Rule">Budget cap at least</td><td data-l="Setting">$100,000</td><td class="n" data-l="Filtered">3</td></tr>
+        <tr><td data-l="Rule">Years in operation needed</td><td data-l="Setting">7 or fewer (founded 2019)</td><td class="n" data-l="Filtered">4</td></tr>
+        <tr><td data-l="Rule">Deadline</td><td data-l="Setting">At least 21 days out</td><td class="n" data-l="Filtered">2</td></tr>
+        <tr><td data-l="Rule">Never</td><td data-l="Setting">Capital campaigns, research, clinical, individuals only</td><td class="n" data-l="Filtered">2</td></tr>
+      </tbody></table>
+      <div class="box"><h5>What we are looking for (Claude reads this when scoring)</h5>General operating first, then social connection and loneliness, then community space and arts, then women-led. Microgrants welcome. Taken from the org profile; edit here or in Settings.</div>
+    </div>
+  </div>
+</section>
+
+<section id="f-calls">
+  <div class="fhd"><h2>Your calls</h2></div>
+  <div class="note" style="max-width:none"><ul>
+    <li><b>Lean or Full?</b> Full adds the Funders tab, yearly cycles, the Opening-soon group, Rules and the Strategy step. Lean is Finder, Pipeline and a simpler Workspace.</li>
+    <li><b>Sidebar:</b> Grants as its own item between Outreach and Impact (shown), or a tab under Impact next to Grant Metrics?</li>
+    <li><b>Scans:</b> on a weekly schedule (Mondays, like the Day Board email) plus Scan now, or only when you press Scan now?</li>
+    <li><b>Dismiss reason required</b> (Career Desk's rule), or optional?</li>
+    <li><b>Old grant tools:</b> retire both repos once the 9 grants move over?</li>
+  </ul></div>
+</section>
+</div>
+<script>
+{
+const cards=[
+ {s:88,f:"NY Women's Foundation",o:"Early Investment Grant",amt:"$50,000",due:"3/1/2027",checked:"12/7",a:"Women-led, early-stage, NYC: Sprout fits all three. Lead with the co-founders and the Bushwick space as a place women build community.",tags:["Women-led","General operating"]},
+ {s:82,f:"New York Foundation",o:"General Grants 2027",amt:"$45,000",due:"3/2/2027",checked:"12/7",a:"Grassroots NYC groups early in their life. Frame the space as neighborhood infrastructure rather than programming.",tags:["Grassroots","Multi-year"]},
+ {s:71,f:"Awesome Foundation NYC",o:"Monthly Microgrant",amt:"$1,000",due:"12/31/2026",checked:"12/7",a:"Quick win for one Sprout N Tell night. Short form, monthly cycle.",tags:["Microgrant","Rolling"]},
+ {s:54,f:"Open Meadows Foundation",o:"General Grants, Spring 2027",amt:"Up to $2,000",due:"2/15/2027",checked:"12/7",a:"Fits women-led and small budget, but they favor groups led by women of color; say who leads honestly.",tags:["Women-led","Small"]}];
+const body=document.getElementById('fBody');
+const card=(c,i)=>`<div class="card"><div class="score${c.s>=75?' hi':''}">${c.s}</div><div><h4>${c.f}</h4><div class="meta">${c.o} · ${c.amt} · due ${c.due}</div><div class="row" style="margin-top:4px">${c.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip">✓ Link checked live ${c.checked}</span></div><div class="angle"><b>Angle:</b> ${c.a}</div></div><div class="act"><button class="btn pri sm">Track</button><button class="btn sm">Watch funder</button><button class="btn sm" data-dis="${i}">Dismiss</button></div>${i===3?`<div class="dismiss" id="d3"><input aria-label="Why dismiss" value="Led by women of color is their priority; we'd be a stretch"><button class="btn sm pri">Dismiss with reason</button><span class="muted">A reason is required.</span></div>`:''}</div>`;
+const render=s=>{
+ if(s==='typ')body.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px">${cards.map(card).join('')}</div>`;
+ else if(s==='empty')body.innerHTML=`<div class="empty"><b style="color:var(--fg)">Nothing new to review.</b><br>The last scan checked 41 funders and found no openings that passed the rules. Next scan Monday 12/14.<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri">Scan now</button><button class="btn">Watch a funder</button></div></div>`;
+ else{const many=Array.from({length:6},(_,i)=>cards[i%4]);body.innerHTML=`<div class="row"><span class="muted">38 to review · sorted by</span><div class="seg"><button class="on">Score</button><button>Deadline</button></div><span class="muted">Showing 10 at a time</span></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${many.map((c,i)=>card(c,i+10)).join('')}</div><div class="row" style="justify-content:center"><button class="btn">Show 10 more (28 left)</button></div>`;}
+};
+render('typ');
+document.getElementById('fTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of e.currentTarget.children)x.classList.toggle('on',x===b);render(b.dataset.s)});
+document.querySelectorAll('[data-jump]').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById(b.dataset.to)?.scrollIntoView({behavior:'smooth'})}));
+const ver=document.getElementById('ver'),vn=document.getElementById('verNote');
+ver.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of ver.children)x.classList.toggle('on',x===b);const lean=b.dataset.v==='lean';document.querySelectorAll('.full-only').forEach(n=>n.hidden=lean);vn.textContent=lean?'Lean: Finder, Pipeline and a simpler Workspace. Funder details sit inside each opening.':'Full adds the Funders tab, yearly cycles and editable rules.'});
+}
+</script>
+</body>
+</html>

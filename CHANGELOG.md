@@ -2,6 +2,21 @@
 
 ---
 
+## 2026-12-07 (later): Grants section in the CRM, built on the Career Desk model
+
+Merge `f455af3` (`grants`: `61db757`). Effort: high (shared-data steps: locking `sprout_grants` and linking the 9 grants). Ran on Opus 5.5.
+
+- **Why:** Max wanted the grant finder working again. An audit found two old tools: v1 (`sprout-grant-tool`, the hub) had the search but an `/api/ai` route that spends Sprout's Anthropic key for anyone; v2 (`Grant Tool v2`) had no search and broke at the CRM lockdown. `sprout_grants` was still public. Max chose to rebuild from scratch inside the CRM, Full version, its own sidebar item, weekly scan plus Scan now, Grants in the 9am email, reason required to dismiss. Wireframe `docs/wireframes/2026-12-07_grants-finder.html`.
+- **Finder:** Claude Opus 5.5 with live web search, run as two separate jobs (watched funders, new funders) so each stays under the 300s limit; free rules filter; every application link opened live; survivors scored with an angle and eligibility checks; past dismissal reasons feed the next search and scoring. Track / Watch funder / Dismiss.
+- **Funders:** the lasting record with a clickable yearly cycle strip, what they fund, eligibility, CRM org link, notes, and a web-researched brief.
+- **Pipeline:** Active, Opening soon (watched funders), Submitted and decided, Missed.
+- **Workspace:** Intake → Strategy one-sheet → Draft → Sign off; questions with versions, Claude draft and polish, Insert Grant Metrics numbers, chat with full context, Word copy (new dependency `docx`).
+- **Rules:** scopes (who may apply), budget, years, deadline window, never-types, what we're looking for; re-check filtered.
+- **Data (applied):** migration `sprout_grants_finder` (new tables, all authenticated-only; `sprout_grants` anon access removed, verified; backup `sprout_grants_backup_20261207`); 9 funders created and linked; pg_cron `sprout-grants-scan-watched` / `-new`, Mondays 7:30am ET.
+- **9am email:** a Grants section (deadlines within 30 days, Finder openings with new ones flagged, watched funders opening or due this month, skipping year-round ones); the subject mentions new grants and near deadlines.
+- **Verified:** five live scans (two runs from the command line, then both runs from Scan now: 1 and 2 minutes), strategy/draft/polish/chat on a throwaway grant, a real brief (Lily Auchincloss excludes mental health programs: call first), all tabs clicked through signed in, chat through real staff auth, console clean. Not clicked: Track, Dismiss, Word copy, 390px.
+- **Next (Max):** refine the rules and rethink Intake and Strategy.
+
 ## 2026-12-07: Event date edits now have a path onto Google Calendar
 
 Merge `8191425` (`cal-sync-own-date`: `124fee2`). Effort: diagnose medium / fix low.
