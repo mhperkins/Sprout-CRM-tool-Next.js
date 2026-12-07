@@ -4600,6 +4600,14 @@ function EventDetailPage({event,allEvents,contacts,onBack,onDelete,onUpdateEvent
           )}
           {rec?.frequency&&<div style={{fontSize:12,color:"var(--cyan)",fontWeight:700}}>{recurrenceSummary(event)}</div>}
           {confirmed.length>0&&<div style={{fontSize:11,color:"var(--g400)"}}>The fields here don't change the Sprout calendar. Edit a booking date above to move it there.</div>}
+          {/* An upcoming one-time event with no linked calendar entry: changing the fields
+              above can't reach Google, so offer to write it there (same path as Approve). */}
+          {event.status==="upcoming"&&!rec?.frequency&&!ahead.length&&!waiting.length&&(event.event_date||"")>=lt&&event.start_time&&event.end_time&&(
+            <div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",padding:"8px 10px",background:"#fff8d6",borderRadius:6}}>
+              <span style={{fontSize:12,color:"#5c4a00",flex:1,minWidth:200}}>Not linked to the Sprout calendar, so changes here don't show there. If it's on Google already, remove that entry first.</span>
+              <button className="btn btn-blk btn-xs" onClick={async()=>{ await onApprove?.(event); reloadSlots(); }}>Add to the Sprout calendar</button>
+            </div>
+          )}
         </>;
 
         // ── HOST & DETAILS ──
