@@ -1,14 +1,17 @@
 "use client";
 // components/grants/GrantsSection.jsx — the Grants sidebar item (built 2026-12-07 to the wireframe
 // docs/wireframes/2026-12-07_grants-finder.html, Full version).
-//   Finder    scored cards from the weekly scan; Track / Watch funder / Dismiss (reason required)
+//   Finder    scored cards from /grants scan; Track / Watch funder / Dismiss (reason required)
 //   Funders   the lasting record: yearly cycle strip, what they fund, eligibility, brief, openings
 //   Pipeline  openings by deadline: Active, Opening soon, Submitted and decided, Missed
-//   Workspace one opening: Intake → Strategy → Draft → Sign off (Word copy), with Claude beside it
-//   Rules     the free filter the scan runs before Claude scores anything
+//   Workspace one opening: Intake → Strategy → Draft → Sign off (Word copy)
+//   Rules     the free filter the import runs before anything reaches the Finder
+// 2026-12-09: no Claude API calls from the app (they billed Max's own API account). Every Claude
+// button copies a /grants command for Claude Code (.claude/skills/grants), which saves its work
+// to the same tables; the Workspace's Reload pulls it in.
 
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import { fetchGrantsAll, fetchScans, updateLead, saveFunder, createFunder, saveGrant, trackLead, saveRules, grantsApi } from "../../lib/grantsData";
+import { fetchGrantsAll, fetchScans, fetchGrant, updateLead, saveFunder, createFunder, saveGrant, trackLead, saveRules, grantsApi } from "../../lib/grantsData";
 import { SCOPES, TYPES, MONTHS, todayNY, daysBetween, isISO, grantGroup, GRANT_STATUS, STAGES, withDefaults } from "../../lib/grantsRules";
 import { grantNumbersText } from "../../lib/grantNumbers";
 
@@ -24,6 +27,16 @@ const ago = (iso) => {
   return new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 };
 const uid = () => Math.random().toString(36).slice(2, 9);
+
+/** Copy a /grants command for Claude Code. */
+async function copyCommand(cmd, showToast, after = "") {
+  try {
+    await navigator.clipboard.writeText(cmd);
+    showToast?.(`Copied ${cmd}. Paste it into Claude Code.${after}`);
+  } catch {
+    showToast?.(`Couldn't copy. Type this in Claude Code: ${cmd}`, "err");
+  }
+}
 
 const CSS = `
 .gr{display:flex;flex-direction:column;gap:14px}
@@ -193,7 +206,7 @@ function LeadCard({ lead, funder, onTrack, onWatch, onDismiss, onRestore, busy }
   );
 }
 
-function Finder({ data, reload, showToast, setView, scanning, startScan }) {
+function Finder({ data, reload, showToast, setView, scanning }) {
   const [tab, setTab] = useState("review");
   const [sort, setSort] = useState("score");
   const [shown, setShown] = useState(10);
@@ -230,20 +243,21 @@ function Finder({ data, reload, showToast, setView, scanning, startScan }) {
     <div className="gr">
       <div className="pg-hd">
         <div><div className="pg-ttl">Finder</div>
-          <div className="pg-sub">{lastDone ? `Last scan ${ago(lastDone.finished_at || lastDone.started_at)}` : "No scan yet"} · {watchedN} funders watched · scans every Monday morning</div></div>
+          <div className="pg-sub">{lastDone ? `Last scan ${ago(lastDone.finished_at || lastDone.started_at)}` : "No scan yet"} · {watchedN} funders watched · scans run in Claude Code</div></div>
         <div className="gr-row">
           <button className="btn btn-ghost" onClick={() => setView("grules")}>Rules</button>
-          <button className="btn btn-blk" onClick={startScan} disabled={scanning.length > 0}>{scanning.length ? "Scanning…" : "Scan now"}</button>
+          <button className="btn btn-ghost" onClick={reload}>Refresh</button>
+          <button className="btn btn-blk" onClick={() => copyCommand("/grants scan", showToast, " Then click Refresh here.")}>Copy scan command</button>
         </div>
       </div>
 
       {scanning.length > 0 && (
         <div className="gr-scan" role="status"><span className="gr-dot" />
-          Scanning {scanning.map((s) => s.counts?.mode === "watched" ? "watched funders" : "for new funders").join(" and ")}. Started {ago(scanning[0].started_at)}; a scan takes 2 to 5 minutes. You can leave this page.
+          Claude Code is importing a scan (started {ago(scanning[0].started_at)}). This page updates when it finishes.
         </div>
       )}
       {!scanning.length && failNewer && (
-        <div className="gr-scan err" role="alert">The last scan stopped: {lastFail.error || "unknown error"}. Try Scan now again.</div>
+        <div className="gr-scan err" role="alert">The last import stopped: {lastFail.error || "unknown error"}. Run /grants scan in Claude Code again.</div>
       )}
 
       <div className="gr-row">
@@ -260,7 +274,7 @@ function Finder({ data, reload, showToast, setView, scanning, startScan }) {
 
       {list.length === 0 ? (
         <div className="gr-empty">
-          {tab === "review" ? <><b>Nothing new to review.</b>{lastDone ? `The last scan found no new openings that passed the rules.` : "Run the first scan to find openings."} The next scan runs Monday morning.
+          {tab === "review" ? <><b>Nothing new to review.</b>{lastDone ? `The last scan found no new openings that passed the rules.` : "Run the first scan to find openings."} Copy the scan command and paste it into Claude Code.
             <div className="gr-row" style={{ justifyContent: "center", marginTop: 12 }}>
               <button className="btn btn-blk" onClick={startScan} disabled={scanning.length > 0}>Scan now</button>
               <button className="btn btn-ghost" onClick={() => setView("gfunders")}>Watch a funder</button>
@@ -291,7 +305,6 @@ function Funders({ data, reload, showToast, orgs, openGrant, selected, setSelect
   const [only, setOnly] = useState("watched");
   const [adding, setAdding] = useState(false);
   const [nf, setNf] = useState({ name: "", website: "" });
-  const [briefing, setBriefing] = useState(false);
   const list = data.funders.filter((f) => (only === "all" || f.watched) && f.name.toLowerCase().includes(q.toLowerCase()));
   const f = data.funders.find((x) => x.id === selected) || null;
   const [draft, setDraft] = useState(null);
@@ -318,15 +331,7 @@ function Funders({ data, reload, showToast, orgs, openGrant, selected, setSelect
     showToast(`Watching ${r.funder.name}. The next scan checks it.`);
     await reload(); setSelected(r.funder.id);
   };
-  const brief = async () => {
-    setBriefing(true);
-    showToast("Claude is researching. This takes a minute or two.");
-    const r = await grantsApi("/api/grants/ai", { action: "brief", funderId: f.id });
-    setBriefing(false);
-    if (r.error) return showToast(r.error, "err");
-    showToast("Research brief saved ✓");
-    reload();
-  };
+  const brief = () => copyCommand(`/grants brief ${f.id}`, showToast, " Click Refresh when it's saved.");
   const startApp = async () => {
     const g = { id: `grt_${f.id.replace(/^fnd_/, "")}_${uid()}`, funder: f.name, funder_id: f.id, grantName: `${f.name} application ${todayNY().slice(0, 4)}`, status: "not_started", stage: "intake", applicationUrl: f.data?.website || "", questions: [], tasks: [], createdAt: new Date().toISOString() };
     const r = await saveGrant(g);
@@ -404,7 +409,7 @@ function Funders({ data, reload, showToast, orgs, openGrant, selected, setSelect
                 <div className="gr-box">
                   <h5>Research brief {draft.data?.brief_at && <span className="gr-muted">· {ago(draft.data.brief_at)}</span>}</h5>
                   {draft.data?.brief ? <div className="gr-pre">{draft.data.brief}</div> : <div className="gr-muted">Not written yet. Claude reads their site and recent grantees: why they fund, who they funded, how they talk, how to apply.</div>}
-                  <div style={{ marginTop: 10 }}><button className="btn btn-ghost btn-sm" onClick={brief} disabled={briefing}>{briefing ? "Researching… (1 to 2 min)" : draft.data?.brief ? "Refresh the brief" : "Ask Claude for a brief"}</button></div>
+                  <div className="gr-row" style={{ marginTop: 10 }}><button className="btn btn-ghost btn-sm" onClick={brief}>{draft.data?.brief ? "Copy command: redo the brief" : "Copy command: research brief"}</button><button className="btn btn-ghost btn-sm" onClick={reload}>Refresh</button></div>
                 </div>
               </div>
               <div className="gr" style={{ gap: 12 }}>
@@ -518,23 +523,36 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
   const [g, setG] = useState(grant);
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState(null);
-  const [chatIn, setChatIn] = useState("");
   const [numbers, setNumbers] = useState(null);
+  const [stale, setStale] = useState(false);
   const timer = useRef(null);
   const latest = useRef(g);
   latest.current = g;
+  const base = useRef(grant.updatedAt || null); // the version this page last loaded or saved
   const funder = data.funders.find((f) => f.id === g.funder_id);
 
+  // Claude Code saves to this grant from outside the page. Never write over its work: if the
+  // database copy changed since this page last loaded or saved, stop and ask for a Reload.
   const persist = useCallback(async (next) => {
     setSaving(true);
+    const cur = await fetchGrant(next.id);
+    if (!cur.error && (cur.grant.updatedAt || null) !== base.current) {
+      setSaving(false);
+      setStale(true);
+      showToast("Claude Code changed this grant. Click Reload to see it (your last edit wasn't saved).", "err");
+      return { error: "stale" };
+    }
     const r = await saveGrant(next);
     setSaving(false);
     if (r.error) showToast("Save failed: " + r.error, "err");
+    else base.current = r.grant.updatedAt;
+    return r;
   }, [showToast]);
   const update = (patch, now = false) => {
     const next = { ...latest.current, ...patch };
     setG(next);
     clearTimeout(timer.current);
+    if (stale) return; // saving waits for Reload
     if (now) persist(next); else timer.current = setTimeout(() => persist(latest.current), 700);
   };
   useEffect(() => () => { clearTimeout(timer.current); persist(latest.current); reload(); }, []); // eslint-disable-line
@@ -547,11 +565,29 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
     setNumbers(t);
     return t;
   };
-  const ai = async (action, extra = {}) => {
+  /** Save the page plus a fresh Grant Metrics snapshot (Claude Code reads it), then copy the command. */
+  const claude = async (cmd, key) => {
     clearTimeout(timer.current);
-    await persist(latest.current);
+    setBusy(key);
     const nums = await getNumbers().catch(() => "");
-    return grantsApi("/api/grants/ai", { action, grantId: g.id, numbers: nums, ...extra });
+    const next = { ...latest.current, ...(nums ? { numbers: { text: nums, at: new Date().toISOString() } } : {}) };
+    setG(next);
+    const r = await persist(next);
+    setBusy(null);
+    if (r?.error) return;
+    await copyCommand(cmd, showToast, " Click Reload here when it's done.");
+  };
+  const refresh = async () => {
+    clearTimeout(timer.current);
+    setBusy("reload");
+    const r = await fetchGrant(g.id);
+    setBusy(null);
+    if (r.error) return showToast(r.error, "err");
+    base.current = r.grant.updatedAt || null;
+    latest.current = r.grant;
+    setG(r.grant);
+    setStale(false);
+    showToast("Reloaded ✓");
   };
 
   const setQ = (id, patch, now) => update({ questions: (g.questions || []).map((q) => (q.id === id ? { ...q, ...patch } : q)) }, now);
@@ -559,49 +595,14 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
   const delQ = (id) => update({ questions: (g.questions || []).filter((q) => q.id !== id) }, true);
   const saveVersion = (q) => setQ(q.id, { versions: [...(q.versions || []), { at: new Date().toISOString(), text: q.draft || "" }] }, true);
 
-  const runStrategy = async () => {
-    setBusy("strategy");
-    const r = await ai("strategy");
-    setBusy(null);
-    if (r.error) return showToast(r.error, "err");
-    update({ strategy: { text: r.text, signed_off: false, at: new Date().toISOString() }, stage: stage === "intake" ? "strategy" : stage }, true);
-  };
-  const runDraft = async (q) => {
-    setBusy("draft:" + q.id);
-    const r = await ai("draft", { questionId: q.id });
-    setBusy(null);
-    if (r.error) return showToast(r.error, "err");
-    const versions = q.draft ? [...(q.versions || []), { at: new Date().toISOString(), text: q.draft }] : q.versions || [];
-    setQ(q.id, { draft: r.text, versions }, true);
-    if (stage === "strategy" || stage === "intake") update({ stage: "draft" }, true);
-  };
-  const runPolish = async (q) => {
-    setBusy("polish:" + q.id);
-    const r = await ai("polish", { questionId: q.id, text: q.draft });
-    setBusy(null);
-    if (r.error) return showToast(r.error, "err");
-    setQ(q.id, { draft: r.text, versions: [...(q.versions || []), { at: new Date().toISOString(), text: q.draft }] }, true);
-    showToast("Polished. The earlier text is saved as a version.");
-  };
+  const runStrategy = () => claude(`/grants strategy ${g.id}`, "strategy");
+  const runDraft = (q) => claude(`/grants draft ${g.id} ${q.id}`, "draft:" + q.id);
+  const runPolish = (q) => claude(`/grants polish ${g.id} ${q.id}`, "polish:" + q.id);
   const insertNumbers = async (q) => {
     setBusy("nums:" + q.id);
     try { const t = await getNumbers(); setQ(q.id, { draft: (q.draft ? q.draft + "\n\n" : "") + t }, true); showToast("Grant Metrics numbers added"); }
     catch { showToast("Couldn't load the numbers", "err"); }
     setBusy(null);
-  };
-  const sendChat = async (e) => {
-    e?.preventDefault();
-    const text = chatIn.trim();
-    if (!text) return;
-    const msgs = [...(g.chat || []), { role: "user", text, at: new Date().toISOString() }];
-    update({ chat: msgs }, true);
-    setChatIn("");
-    setBusy("chat");
-    const nums = await getNumbers().catch(() => "");
-    const r = await grantsApi("/api/grants/ai", { action: "chat", grantId: g.id, messages: msgs, numbers: nums });
-    setBusy(null);
-    if (r.error) return showToast(r.error, "err");
-    update({ chat: [...msgs, { role: "assistant", text: r.text, at: new Date().toISOString() }] }, true);
   };
 
   const wordCopy = async () => {
@@ -645,11 +646,12 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
             <select className="fi" style={{ width: 150 }} value={g.status || "not_started"} onChange={(e) => update({ status: e.target.value }, true)} aria-label="Status">
               {GRANT_STATUS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
-            <span>{saving ? "Saving…" : "Saved"}</span>
+            <span>{stale ? "Not saved: Reload" : saving ? "Saving…" : "Saved"}</span>
           </div>
         </div>
         <div className="gr-row">
-          {funder && <button className="btn btn-ghost btn-sm" onClick={() => goFunder(funder.id)}>Funder</button>}
+          <button className={`btn btn-sm ${stale ? "btn-blk" : "btn-ghost"}`} onClick={refresh} disabled={busy === "reload"}>{busy === "reload" ? "Reloading…" : "Reload"}</button>
+          {funder &&<button className="btn btn-ghost btn-sm" onClick={() => goFunder(funder.id)}>Funder</button>}
           {g.applicationUrl && <a className="btn btn-ghost btn-sm" href={g.applicationUrl} target="_blank" rel="noopener noreferrer">Application ↗</a>}
           <button className="btn btn-blk btn-sm" onClick={wordCopy} disabled={busy === "word" || !(g.questions || []).length}>Sign off → Word</button>
         </div>
@@ -673,7 +675,7 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
                   <textarea className="fta" rows={2} value={(g.intake || {})[k] || ""} onChange={(e) => update({ intake: { ...(g.intake || {}), [k]: e.target.value } })} /></label>
               ))}
               {g.framingNotes && <div className="gr-muted"><b>From the Finder:</b> {g.framingNotes}</div>}
-              <div className="gr-row"><button className="btn btn-blk btn-sm" onClick={runStrategy} disabled={busy === "strategy"}>{busy === "strategy" ? "Writing the one-sheet…" : "Done: write the strategy one-sheet"}</button></div>
+              <div className="gr-row"><button className="btn btn-blk btn-sm" onClick={runStrategy} disabled={!!busy || stale}>{busy === "strategy" ? "Saving…" : "Done: copy the one-sheet command"}</button></div>
             </div>
           </details>
 
@@ -681,9 +683,9 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
             <h5>Strategy one-sheet {g.strategy?.signed_off ? <span className="gr-chip ok">Signed off</span> : g.strategy?.text ? <span className="gr-chip warn">Draft</span> : null}</h5>
             {g.strategy?.text ? (
               <textarea className="fta" rows={10} value={g.strategy.text} onChange={(e) => update({ strategy: { ...g.strategy, text: e.target.value, signed_off: false } })} aria-label="Strategy one-sheet" />
-            ) : <div className="gr-muted">Fill the intake, then Claude writes the one-sheet: the lead idea, the ask, our proof, their words, the risks.</div>}
+            ) : <div className="gr-muted">Fill the intake, then Claude Code writes the one-sheet: the lead idea, the ask, our proof, their words, the risks.</div>}
             <div className="gr-row" style={{ marginTop: 8 }}>
-              <button className="btn btn-ghost btn-sm" onClick={runStrategy} disabled={busy === "strategy"}>{busy === "strategy" ? "Writing…" : g.strategy?.text ? "Rewrite with Claude" : "Ask Claude for the one-sheet"}</button>
+              <button className="btn btn-ghost btn-sm" onClick={runStrategy} disabled={!!busy || stale}>{busy === "strategy" ? "Saving…" : g.strategy?.text ? "Copy command: rewrite" : "Copy command: one-sheet"}</button>
               {g.strategy?.text && !g.strategy.signed_off && <button className="btn btn-blk btn-sm" onClick={() => update({ strategy: { ...g.strategy, signed_off: true }, stage: "draft" }, true)}>Sign off the one-sheet</button>}
             </div>
           </div>
@@ -705,8 +707,8 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
                 <div className="gr-row">
                   <span className={`gr-count ${over ? "over" : ""}`}>{len.toLocaleString()}{q.charLimit ? ` / ${q.charLimit.toLocaleString()}` : ""} characters</span>
                   <span style={{ marginLeft: "auto" }} />
-                  <button className="btn btn-ghost btn-sm" onClick={() => runDraft(q)} disabled={!!busy || !q.question}>{busy === "draft:" + q.id ? "Drafting…" : q.draft ? "Redraft with Claude" : "Draft with Claude"}</button>
-                  <button className="btn btn-ghost btn-sm" onClick={() => runPolish(q)} disabled={!!busy || !q.draft}>{busy === "polish:" + q.id ? "Polishing…" : "✨ Polish"}</button>
+                  <button className="btn btn-ghost btn-sm" onClick={() => runDraft(q)} disabled={!!busy || stale || !q.question}>{busy === "draft:" + q.id ? "Saving…" : q.draft ? "Copy command: redraft" : "Copy command: draft"}</button>
+                  <button className="btn btn-ghost btn-sm" onClick={() => runPolish(q)} disabled={!!busy || stale || !q.draft}>{busy === "polish:" + q.id ? "Saving…" : "Copy command: ✨ polish"}</button>
                   <button className="btn btn-ghost btn-sm" onClick={() => insertNumbers(q)} disabled={!!busy}>{busy === "nums:" + q.id ? "Loading…" : "Insert Grant Metrics numbers"}</button>
                   <button className="btn btn-ghost btn-sm" onClick={() => saveVersion(q)} disabled={!q.draft}>Save version</button>
                   {(q.versions || []).length > 0 && (
@@ -723,17 +725,20 @@ function Workspace({ grant, data, back, reload, showToast, events, contacts, org
         </div>
 
         <div className="gr-box" style={{ position: "sticky", top: 12 }}>
-          <h5>Claude</h5>
-          <div className="gr-chat" aria-live="polite">
-            {(g.chat || []).length === 0 && <div className="gr-muted">Ask about this application. Claude sees the funder, the brief, the intake, the one-sheet, your drafts and Grant Metrics.</div>}
-            {(g.chat || []).map((m, i) => <div key={i} className={`gr-msg ${m.role}`}>{m.text}</div>)}
-            {busy === "chat" && <div className="gr-msg assistant gr-muted">Thinking…</div>}
+          <h5>Claude Code</h5>
+          <div className="gr-muted">Claude works on this application in Claude Code and saves its work here. Each button saves this page and your Grant Metrics numbers, then copies a command. Paste it into Claude Code, then click Reload.</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
+            <button className="btn btn-ghost btn-sm" onClick={runStrategy} disabled={!!busy || stale}>Copy: write the one-sheet</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => claude(`/grants draft ${g.id} all`, "draft:all")} disabled={!!busy || stale || !(g.questions || []).length}>Copy: draft every empty answer</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => claude(`/grants work on ${g.id}`, "talk")} disabled={!!busy || stale}>Copy: talk it through in Claude Code</button>
+            <button className={`btn btn-sm ${stale ? "btn-blk" : "btn-ghost"}`} onClick={refresh} disabled={busy === "reload"}>Reload Claude's changes</button>
           </div>
-          <form className="gr-row" style={{ marginTop: 10 }} onSubmit={sendChat}>
-            <textarea className="fta" rows={2} style={{ flex: 1 }} value={chatIn} onChange={(e) => setChatIn(e.target.value)} placeholder="Ask about this application…" aria-label="Message Claude"
-              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); } }} />
-            <button className="btn btn-blk" disabled={busy === "chat" || !chatIn.trim()}>Send</button>
-          </form>
+          {(g.chat || []).length > 0 && (
+            <details style={{ marginTop: 12 }}>
+              <summary className="gr-muted" style={{ cursor: "pointer" }}>Earlier chat ({g.chat.length})</summary>
+              <div className="gr-chat" style={{ marginTop: 8 }}>{g.chat.map((m, i) => <div key={i} className={`gr-msg ${m.role}`}>{m.text}</div>)}</div>
+            </details>
+          )}
         </div>
       </div>
     </div>
@@ -760,7 +765,7 @@ function Rules({ data, reload, showToast }) {
       const x = await grantsApi("/api/grants/scan", { action: "recheck" });
       setBusy(false);
       if (x.error) return showToast(x.error, "err");
-      showToast(`Rules saved. ${x.revived} back in review, ${x.newlyFiltered} newly filtered.`);
+      showToast(`Rules saved. ${x.revived} back in review, ${x.newlyFiltered} newly filtered.${x.revived ? " Run /grants score in Claude Code to score the ones back in review." : ""}`);
     } else { setBusy(false); showToast("Rules saved ✓"); }
     reload();
   };
@@ -832,13 +837,6 @@ export default function GrantsSection({ tab, setView, events = [], contacts = []
     return () => clearInterval(t);
   }, [scanning.length]); // eslint-disable-line
 
-  const startScan = async () => {
-    const rs = await Promise.all(["watched", "new"].map((mode) => grantsApi("/api/grants/scan", { mode })));
-    const bad = rs.find((r) => r.error);
-    if (bad) showToast?.(bad.error, "err"); else showToast?.("Scan started. It takes 2 to 5 minutes.");
-    reload();
-  };
-
   useEffect(() => { if (tab !== "gpipeline") setGrantId(null); }, [tab]);
 
   if (err) return <div className="page"><style>{CSS}</style><div className="gr-empty"><b>Couldn't load Grants.</b>{err}<div style={{ marginTop: 10 }}><button className="btn btn-ghost" onClick={reload}>Try again</button></div></div></div>;
@@ -848,7 +846,7 @@ export default function GrantsSection({ tab, setView, events = [], contacts = []
   return (
     <div className="page">
       <style>{CSS}</style>
-      {tab === "gfinder" && <Finder data={data} reload={reload} showToast={showToast} setView={setView} scanning={scanning} startScan={startScan} />}
+      {tab === "gfinder" && <Finder data={data} reload={reload} showToast={showToast} setView={setView} scanning={scanning} />}
       {tab === "gfunders" && <Funders data={data} reload={reload} showToast={showToast} orgs={orgs} selected={funderId} setSelected={setFunderId}
         openGrant={(id) => { setGrantId(id); setView("gpipeline"); }} />}
       {tab === "gpipeline" && (grant
