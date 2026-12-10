@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-10: QR tracker groups for the Winter Reading and call for submissions
+
+No app code. Effort: low.
+
+- Both Drawers codes (check-in page and drawerslit.com) moved into a new QR dashboard group, Drawers Winter Reading.
+- The call-for-submissions code moved into its own group, Call for Submissions.
+- Scans are keyed by code id, so printed and on-screen QRs are unchanged.
+
+---
+
 ## 2026-12-10: TV slideshow round 3 (Showcase slide last)
 
 Merge of `tv-submit-last` (`a92bdd6`). Effort: low.
