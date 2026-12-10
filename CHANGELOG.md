@@ -2,6 +2,18 @@
 
 ---
 
+## 2026-12-10: Winter Reading check-in page with a Stripe donation link
+
+Merge `aaa77dd` (`drawers-signin`: `9695dc0`, `65403b1`, `b24a730`). Effort: low.
+
+- **Why:** Drawers Literary Club's Winter Reading (Drawers' Holiday Reading) is tonight, and Max wanted a check-in page made for it instead of the door sign-in.
+- **New page `/winter-reading.html`:** welcome text for The Winter Reading, presented by Drawers Literary Club at Sprout Society; name + email only. After check-in it shows a suggested donation that keeps programming free (Stripe payment link, customer chooses the amount), then Host an event, Submit your work, Instagram and Discord.
+- **Data:** check-ins go to the kiosk Sign-ins sheet with Source `winter-reading` and count toward tonight's Grant Metrics attendance.
+- **QR:** tracked code `new-sprout-sign-in-2026-winter-reading` points to the page; PNG saved to Downloads.
+- **Unchanged:** the door sign-in page (`sprout-sign-in.html`).
+
+---
+
 ## 2026-12-09: Grants, Polish and Outreach rewrite run in Claude Code; the app no longer calls the Anthropic API
 
 Merge `55864d4` (`grants-local`: `692acfd`, `8096f82`). Effort: medium. Ran on Opus 5.5.
