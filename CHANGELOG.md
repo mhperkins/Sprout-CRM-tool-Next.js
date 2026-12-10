@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-10: TV slideshow for The Winter Reading
+
+Merge `80d634e` (`winter-reading-tv`: `4b4f1fd`, `f76832f`). Effort: low.
+
+- **Why:** the TV deck still showed the Sprout N Tell Vol. 5 program; tonight is Drawers Literary Club's Winter Reading.
+- **New first slide:** Drawers' flyer from the event portal, a short description of the night, and the check-in QR.
+- **Removed:** the Vol. 5 welcome, Buzzkill and 7 lineup slides, plus the Russell birthday fundraiser slide (over). Deck is now 3 slides: The Winter Reading, Our story, Host.
+
+---
+
 ## 2026-12-10: Winter Reading check-in page with a Stripe donation link
 
 Merge `aaa77dd` (`drawers-signin`: `9695dc0`, `65403b1`, `b24a730`). Effort: low.
