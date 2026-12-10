@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.100.1",
     "@supabase/supabase-js": "^2.105.1",
     "docx": "^9.16.2",
     "fflate": "^0.8.3",
