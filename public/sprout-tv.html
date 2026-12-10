@@ -209,184 +209,6 @@
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot; /&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
-&lt;title&gt;Sprout Society: Welcome&lt;/title&gt;
-&lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;text y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;&gt;🌱&lt;/text&gt;&lt;/svg&gt;&quot; /&gt;
-
-&lt;!-- ============================================================
-     SPROUT SOCIETY TV SLIDE WINTER READING
-
-     One standalone slide, for iterating on in isolation.
-     Open it and press F11 to see it as it will look on the TV.
-
-     Designed at 16:9. Everything is sized in vw units, so it scales
-     to any screen width. The logo and QR code are inlined as base64,
-     so this file needs no network except the Lato webfont (it falls
-     back to a system sans offline).
-
-     ⚠️ These six slides get recombined into one looping deck once the
-     content is final. Keep the markup structure below intact so the
-     recombine stays mechanical: the style block is shared across all six,
-     and the slide section in the body is what gets lifted out.
-     Edit the copy freely; avoid renaming classes.
-     ============================================================ --&gt;
-
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
-&lt;style&gt;
-  :root{
-    --ink:#030000; --acid:#C6C902; --banana:#FAD100;
-    --fuchsia:#E10098; --cyan:#73C4D6; --cyan-deep:#2a8ca0;
-    --paper:#F7F7F6; --muted:#8a8a86;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html,body{height:100%; overflow:hidden;}
-  body{
-    font-family:&#x27;Lato&#x27;,-apple-system,Segoe UI,Roboto,sans-serif;
-    background:var(--ink); color:var(--ink);
-  }
-
-  /* ---- slide plumbing ---------------------------------------- */
-  .deck{position:relative; width:100vw; height:100vh; overflow:hidden;}
-  .slide{
-    position:absolute; inset:0;
-    display:flex; flex-direction:column; justify-content:center;
-    padding:5.5vw 6vw 7vw;
-    opacity:0; transition:opacity .9s ease;
-    pointer-events:none;
-  }
-  .slide.on{opacity:1;}
-  .slide.dark{background:var(--ink); color:#fff;}
-  .slide.light{background:var(--paper); color:var(--ink);}
-
-  /* ---- shared type ------------------------------------------- */
-  .eyebrow{
-    font-size:1.5vw; font-weight:900; letter-spacing:.35em;
-    text-transform:uppercase; margin-bottom:1.6vw;
-  }
-  h1{font-size:6.6vw; font-weight:900; line-height:1.02; letter-spacing:-.02em;}
-  h2{font-size:4.6vw; font-weight:900; line-height:1.08; letter-spacing:-.015em;}
-  .lead{font-size:2.5vw; font-weight:700; line-height:1.4; max-width:60vw;}
-  .body{font-size:1.85vw; font-weight:400; line-height:1.55; max-width:52vw;}
-  .dark .body{color:#d8d8d4;}
-  .light .body{color:#3a3a38;}
-  /* flex-shrink:0 is load-bearing. The slide is a column flex container,
-     so a childless bar like this collapses to height 0 without it. */
-  .rule{height:.65vw; width:11vw; border-radius:.4vw; margin:2.4vw 0; flex-shrink:0;}
-
-  /* ---- accents ----------------------------------------------- */
-  .a-acid    .eyebrow, .a-acid    .hl{color:var(--acid);}
-  .a-fuchsia .eyebrow, .a-fuchsia .hl{color:var(--fuchsia);}
-  .a-cyan    .eyebrow, .a-cyan    .hl{color:var(--cyan);}
-  .a-banana  .eyebrow, .a-banana  .hl{color:var(--banana);}
-  .light.a-cyan .eyebrow, .light.a-cyan .hl{color:var(--cyan-deep);}
-  .a-acid    .rule{background:var(--acid);}
-  .a-fuchsia .rule{background:var(--fuchsia);}
-  .a-cyan    .rule{background:var(--cyan);}
-  .light.a-cyan .rule{background:var(--cyan-deep);}
-  .a-banana  .rule{background:var(--banana);}
-
-  /* ---- layout helpers ---------------------------------------- */
-  .row{display:flex; align-items:flex-start; justify-content:space-between; gap:5vw; flex-shrink:0;}
-  .col{flex:1; min-width:0;}
-  /* align-self keeps width:auto honest. In a column flex container the
-     cross axis is horizontal, so without it the logo stretches full-width
-     and the aspect ratio blows out. */
-  .logo{height:9vw; width:auto; display:block; margin-bottom:3vw; align-self:flex-start; flex-shrink:0;}
-  .logo-sm{height:4.4vw; width:auto; display:block; align-self:flex-start; flex-shrink:0;}
-
-  /* ---- QR block ---------------------------------------------- */
-  /* Fixed block width so the code lands in the same spot on every
-     slide. Sizing to content lets a longer caption shift it sideways,
-     which reads as a jump during the cross-fade. */
-  .qr{flex:0 0 25vw; text-align:center;}
-  .qr img{
-    width:23vw; height:23vw; display:block; margin:0 auto;
-    background:#fff; padding:1vw; border-radius:1.2vw;
-  }
-  .qr-cap{
-    font-size:1.25vw; font-weight:900; line-height:1.35;
-    margin-top:1.1vw; max-width:100%; text-transform:uppercase; letter-spacing:.06em;
-  }
-  .dark .qr-cap{color:#fff;}
-
-  /* ---- stat row (story slide) -------------------------------- */
-  .stats{display:flex; gap:4.5vw; margin-top:2.6vw;}
-  .stat b{display:block; font-size:3.4vw; font-weight:900; line-height:1;}
-  .stat span{display:block; font-size:1.15vw; font-weight:700; color:var(--muted); margin-top:.5vw; text-transform:uppercase; letter-spacing:.08em;}
-
-  /* ---- price rows (membership slide) ------------------------- */
-  .prices{margin:2.4vw 0 0; max-width:34vw;}
-  .price{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:1.3vw 0; border-bottom:1px solid rgba(255,255,255,.16);
-  }
-  .price:last-child{border-bottom:0;}
-  .price span{font-size:2vw; font-weight:700;}
-  .price b{font-size:3vw; font-weight:900;}
-
-  /* ---- date pill (SnT slide) --------------------------------- */
-  .pill{
-    display:inline-block; background:var(--fuchsia); color:#fff;
-    font-size:2vw; font-weight:900; padding:1vw 2.2vw; border-radius:99vw;
-    margin-top:2.4vw;
-  }
-
-  /* ---- footer + progress ------------------------------------- */
-  .foot{
-    position:absolute; left:6vw; right:6vw; bottom:3vw;
-    display:flex; align-items:center; justify-content:space-between;
-    font-size:1.1vw; font-weight:700; letter-spacing:.04em;
-  }
-  .dark .foot{color:#7a7a76;}
-  .light .foot{color:var(--muted);}
-  .dots{display:flex; gap:.8vw;}
-  .dot{width:.75vw; height:.75vw; border-radius:50%; background:currentColor; opacity:.28; transition:opacity .3s, transform .3s;}
-  .dot.on{opacity:1; transform:scale(1.35);}
-  .bar{
-    position:absolute; left:0; bottom:0; height:.45vw; width:0%;
-    background:var(--acid); transition:width .25s linear;
-  }
-  .paused .bar{background:var(--muted);}
-&lt;/style&gt;
-&lt;style&gt;
-  /* Submit slide: sized off min(vw,vh) so it fills any screen shape */
-  .wr{--u:min(1vw,1.778vh); flex-direction:row; align-items:center; gap:calc(var(--u)*4.5); padding:calc(var(--u)*4) calc(var(--u)*5);}
-  .wr .flyer{height:calc(100vh - var(--u)*8); max-height:calc(var(--u)*50); width:auto; aspect-ratio:3/4; object-fit:contain; flex-shrink:0; border-radius:calc(var(--u)*.8); box-shadow:0 0 0 2px #2a2a28;}
-  .wr .txt{flex:1; min-width:0; display:flex; flex-direction:column;}
-  .wr .eyebrow{font-size:calc(var(--u)*1.7); margin-bottom:calc(var(--u)*1.2);}
-  .wr h1{font-size:calc(var(--u)*5.6);}
-  .wr .by{font-size:calc(var(--u)*2.3); font-weight:700; margin-top:calc(var(--u)*1); color:#fff;}
-  .wr .rule{width:calc(var(--u)*10); height:calc(var(--u)*.6); margin:calc(var(--u)*2.2) 0;}
-  .wr .desc{font-size:calc(var(--u)*2.15); line-height:1.5; color:#d8d8d4;}
-  .wr .bottom{display:flex; align-items:center; gap:calc(var(--u)*2.2); margin-top:calc(var(--u)*2.6);}
-  .wr .bottom img{width:calc(var(--u)*13); height:calc(var(--u)*13); background:#fff; padding:calc(var(--u)*.7); border-radius:calc(var(--u)*1); flex-shrink:0;}
-  .wr .bottom .cap{font-size:calc(var(--u)*2.1); font-weight:900; line-height:1.3; color:#fff;}
-  .wr .bottom .cap span{display:block; font-size:calc(var(--u)*1.6); font-weight:400; color:#d8d8d4; margin-top:calc(var(--u)*.5);}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div class=&quot;deck&quot;&gt;
-&lt;section class=&quot;slide on dark a-fuchsia wr&quot;&gt;
-    &lt;div class=&quot;txt&quot;&gt;
-      &lt;div class=&quot;eyebrow&quot;&gt;Call for submissions&lt;/div&gt;
-      &lt;h1&gt;Show your art at Sprout Society&lt;/h1&gt;
-      &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
-      &lt;p class=&quot;desc&quot; style=&quot;font-size:calc(var(--u)*2.6);&quot;&gt;Artists, musicians, writers, and makers: tell us what you would share at a future Sprout Society showcase. We read every submission and write back with dates.&lt;/p&gt;
-      &lt;div class=&quot;bottom&quot; style=&quot;margin-top:calc(var(--u)*3.4);&quot;&gt;
-        &lt;!-- Tracked QR new-sprout-sign-in-2026-call-for-submissions -&gt; /submit --&gt;
-        &lt;img style=&quot;width:calc(var(--u)*17); height:calc(var(--u)*17);&quot; src=&quot;data:image/png;base64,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&quot; alt=&quot;Scan to submit your work&quot; /&gt;
-        &lt;div class=&quot;cap&quot; style=&quot;font-size:calc(var(--u)*2.6);&quot;&gt;Scan to submit your work&lt;span style=&quot;font-size:calc(var(--u)*1.9);&quot;&gt;Art, music, writing, and more.&lt;/span&gt;&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-"></iframe>
-  <iframe class="frame" scrolling="no" srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot; /&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
 &lt;title&gt;Sprout Society: Our Story&lt;/title&gt;
 &lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;text y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;&gt;🌱&lt;/text&gt;&lt;/svg&gt;&quot; /&gt;
 
@@ -712,6 +534,184 @@
   &lt;/section&gt;
 &lt;/div&gt;
 
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<iframe class="frame" scrolling="no" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+&lt;title&gt;Sprout Society: Welcome&lt;/title&gt;
+&lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;text y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;&gt;🌱&lt;/text&gt;&lt;/svg&gt;&quot; /&gt;
+
+&lt;!-- ============================================================
+     SPROUT SOCIETY TV SLIDE WINTER READING
+
+     One standalone slide, for iterating on in isolation.
+     Open it and press F11 to see it as it will look on the TV.
+
+     Designed at 16:9. Everything is sized in vw units, so it scales
+     to any screen width. The logo and QR code are inlined as base64,
+     so this file needs no network except the Lato webfont (it falls
+     back to a system sans offline).
+
+     ⚠️ These six slides get recombined into one looping deck once the
+     content is final. Keep the markup structure below intact so the
+     recombine stays mechanical: the style block is shared across all six,
+     and the slide section in the body is what gets lifted out.
+     Edit the copy freely; avoid renaming classes.
+     ============================================================ --&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+&lt;style&gt;
+  :root{
+    --ink:#030000; --acid:#C6C902; --banana:#FAD100;
+    --fuchsia:#E10098; --cyan:#73C4D6; --cyan-deep:#2a8ca0;
+    --paper:#F7F7F6; --muted:#8a8a86;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%; overflow:hidden;}
+  body{
+    font-family:&#x27;Lato&#x27;,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--ink); color:var(--ink);
+  }
+
+  /* ---- slide plumbing ---------------------------------------- */
+  .deck{position:relative; width:100vw; height:100vh; overflow:hidden;}
+  .slide{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:5.5vw 6vw 7vw;
+    opacity:0; transition:opacity .9s ease;
+    pointer-events:none;
+  }
+  .slide.on{opacity:1;}
+  .slide.dark{background:var(--ink); color:#fff;}
+  .slide.light{background:var(--paper); color:var(--ink);}
+
+  /* ---- shared type ------------------------------------------- */
+  .eyebrow{
+    font-size:1.5vw; font-weight:900; letter-spacing:.35em;
+    text-transform:uppercase; margin-bottom:1.6vw;
+  }
+  h1{font-size:6.6vw; font-weight:900; line-height:1.02; letter-spacing:-.02em;}
+  h2{font-size:4.6vw; font-weight:900; line-height:1.08; letter-spacing:-.015em;}
+  .lead{font-size:2.5vw; font-weight:700; line-height:1.4; max-width:60vw;}
+  .body{font-size:1.85vw; font-weight:400; line-height:1.55; max-width:52vw;}
+  .dark .body{color:#d8d8d4;}
+  .light .body{color:#3a3a38;}
+  /* flex-shrink:0 is load-bearing. The slide is a column flex container,
+     so a childless bar like this collapses to height 0 without it. */
+  .rule{height:.65vw; width:11vw; border-radius:.4vw; margin:2.4vw 0; flex-shrink:0;}
+
+  /* ---- accents ----------------------------------------------- */
+  .a-acid    .eyebrow, .a-acid    .hl{color:var(--acid);}
+  .a-fuchsia .eyebrow, .a-fuchsia .hl{color:var(--fuchsia);}
+  .a-cyan    .eyebrow, .a-cyan    .hl{color:var(--cyan);}
+  .a-banana  .eyebrow, .a-banana  .hl{color:var(--banana);}
+  .light.a-cyan .eyebrow, .light.a-cyan .hl{color:var(--cyan-deep);}
+  .a-acid    .rule{background:var(--acid);}
+  .a-fuchsia .rule{background:var(--fuchsia);}
+  .a-cyan    .rule{background:var(--cyan);}
+  .light.a-cyan .rule{background:var(--cyan-deep);}
+  .a-banana  .rule{background:var(--banana);}
+
+  /* ---- layout helpers ---------------------------------------- */
+  .row{display:flex; align-items:flex-start; justify-content:space-between; gap:5vw; flex-shrink:0;}
+  .col{flex:1; min-width:0;}
+  /* align-self keeps width:auto honest. In a column flex container the
+     cross axis is horizontal, so without it the logo stretches full-width
+     and the aspect ratio blows out. */
+  .logo{height:9vw; width:auto; display:block; margin-bottom:3vw; align-self:flex-start; flex-shrink:0;}
+  .logo-sm{height:4.4vw; width:auto; display:block; align-self:flex-start; flex-shrink:0;}
+
+  /* ---- QR block ---------------------------------------------- */
+  /* Fixed block width so the code lands in the same spot on every
+     slide. Sizing to content lets a longer caption shift it sideways,
+     which reads as a jump during the cross-fade. */
+  .qr{flex:0 0 25vw; text-align:center;}
+  .qr img{
+    width:23vw; height:23vw; display:block; margin:0 auto;
+    background:#fff; padding:1vw; border-radius:1.2vw;
+  }
+  .qr-cap{
+    font-size:1.25vw; font-weight:900; line-height:1.35;
+    margin-top:1.1vw; max-width:100%; text-transform:uppercase; letter-spacing:.06em;
+  }
+  .dark .qr-cap{color:#fff;}
+
+  /* ---- stat row (story slide) -------------------------------- */
+  .stats{display:flex; gap:4.5vw; margin-top:2.6vw;}
+  .stat b{display:block; font-size:3.4vw; font-weight:900; line-height:1;}
+  .stat span{display:block; font-size:1.15vw; font-weight:700; color:var(--muted); margin-top:.5vw; text-transform:uppercase; letter-spacing:.08em;}
+
+  /* ---- price rows (membership slide) ------------------------- */
+  .prices{margin:2.4vw 0 0; max-width:34vw;}
+  .price{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:1.3vw 0; border-bottom:1px solid rgba(255,255,255,.16);
+  }
+  .price:last-child{border-bottom:0;}
+  .price span{font-size:2vw; font-weight:700;}
+  .price b{font-size:3vw; font-weight:900;}
+
+  /* ---- date pill (SnT slide) --------------------------------- */
+  .pill{
+    display:inline-block; background:var(--fuchsia); color:#fff;
+    font-size:2vw; font-weight:900; padding:1vw 2.2vw; border-radius:99vw;
+    margin-top:2.4vw;
+  }
+
+  /* ---- footer + progress ------------------------------------- */
+  .foot{
+    position:absolute; left:6vw; right:6vw; bottom:3vw;
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:1.1vw; font-weight:700; letter-spacing:.04em;
+  }
+  .dark .foot{color:#7a7a76;}
+  .light .foot{color:var(--muted);}
+  .dots{display:flex; gap:.8vw;}
+  .dot{width:.75vw; height:.75vw; border-radius:50%; background:currentColor; opacity:.28; transition:opacity .3s, transform .3s;}
+  .dot.on{opacity:1; transform:scale(1.35);}
+  .bar{
+    position:absolute; left:0; bottom:0; height:.45vw; width:0%;
+    background:var(--acid); transition:width .25s linear;
+  }
+  .paused .bar{background:var(--muted);}
+&lt;/style&gt;
+&lt;style&gt;
+  /* Submit slide: sized off min(vw,vh) so it fills any screen shape */
+  .wr{--u:min(1vw,1.778vh); flex-direction:row; align-items:center; gap:calc(var(--u)*4.5); padding:calc(var(--u)*4) calc(var(--u)*5);}
+  .wr .flyer{height:calc(100vh - var(--u)*8); max-height:calc(var(--u)*50); width:auto; aspect-ratio:3/4; object-fit:contain; flex-shrink:0; border-radius:calc(var(--u)*.8); box-shadow:0 0 0 2px #2a2a28;}
+  .wr .txt{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .wr .eyebrow{font-size:calc(var(--u)*1.7); margin-bottom:calc(var(--u)*1.2);}
+  .wr h1{font-size:calc(var(--u)*5.6);}
+  .wr .by{font-size:calc(var(--u)*2.3); font-weight:700; margin-top:calc(var(--u)*1); color:#fff;}
+  .wr .rule{width:calc(var(--u)*10); height:calc(var(--u)*.6); margin:calc(var(--u)*2.2) 0;}
+  .wr .desc{font-size:calc(var(--u)*2.15); line-height:1.5; color:#d8d8d4;}
+  .wr .bottom{display:flex; align-items:center; gap:calc(var(--u)*2.2); margin-top:calc(var(--u)*2.6);}
+  .wr .bottom img{width:calc(var(--u)*13); height:calc(var(--u)*13); background:#fff; padding:calc(var(--u)*.7); border-radius:calc(var(--u)*1); flex-shrink:0;}
+  .wr .bottom .cap{font-size:calc(var(--u)*2.1); font-weight:900; line-height:1.3; color:#fff;}
+  .wr .bottom .cap span{display:block; font-size:calc(var(--u)*1.6); font-weight:400; color:#d8d8d4; margin-top:calc(var(--u)*.5);}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;deck&quot;&gt;
+&lt;section class=&quot;slide on dark a-fuchsia wr&quot;&gt;
+    &lt;div class=&quot;txt&quot;&gt;
+      &lt;div class=&quot;eyebrow&quot;&gt;Call for submissions&lt;/div&gt;
+      &lt;h1&gt;Showcase at Sprout Society&lt;/h1&gt;
+      &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;desc&quot; style=&quot;font-size:calc(var(--u)*2.6);&quot;&gt;Scan below to feature on our music and art showcases coming up in 2027!&lt;/p&gt;
+      &lt;div class=&quot;bottom&quot; style=&quot;margin-top:calc(var(--u)*3.4);&quot;&gt;
+        &lt;!-- Tracked QR new-sprout-sign-in-2026-call-for-submissions -&gt; /submit --&gt;
+        &lt;img style=&quot;width:calc(var(--u)*17); height:calc(var(--u)*17);&quot; src=&quot;data:image/png;base64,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&quot; alt=&quot;Scan to submit your work&quot; /&gt;
+        &lt;div class=&quot;cap&quot; style=&quot;font-size:calc(var(--u)*2.6);&quot;&gt;Scan to submit your work&lt;span style=&quot;font-size:calc(var(--u)*1.9);&quot;&gt;Art, music, writing, and more.&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe>
