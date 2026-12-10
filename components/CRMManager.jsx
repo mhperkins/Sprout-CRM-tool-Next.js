@@ -54,6 +54,7 @@ import {
   decideBookingSlots,
   fetchEventSlots,
   exportEventsToSheet,
+  fetchNewsletterPolish,
 } from "../lib/services";
 import { shortDate as slotDate, timeRange as slotTimes } from "../lib/booking";
 import { programLinks, programToText, roleLabel } from "../lib/programForm";
@@ -3023,18 +3024,32 @@ function NewsletterEditor({draft,setDraft,today,events,contacts,profile,newslett
   const onPreviewLoad=()=>{ previewReady.current=true; writePreview(); };
   // Push new content into the persistent document whenever the built HTML changes.
   useEffect(()=>{ if(previewReady.current) writePreview(); },[previewHtml]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Polish runs in Claude Code (/comms polish), not the Anthropic API. First click: save the
+  // draft so Claude reads what you see, then copy the command. Claude writes its versions onto
+  // the newsletter (data.polish); the second click (Load) pulls them into the card below.
   async function runPolish(fieldId,label,current,apply){
+    const o=polishOut[fieldId];
+    if(o&&o.waiting){
+      setBusy(b=>({...b,[fieldId]:"polish"}));
+      const {versions,error}=await fetchNewsletterPolish(draftRef.current.id,fieldId);
+      setBusy(b=>{const n={...b};delete n[fieldId];return n;});
+      if(error){ showToast("Load failed: "+error,"err"); return; }
+      if(versions.length<=(o.seen||0)){ showToast("Nothing new yet. Run the command in Claude Code first.","err"); return; }
+      setPolishOut(p=>({...p,[fieldId]:{apply,versions}}));
+      return;
+    }
     if(!current||!current.trim()){ showToast("Write some notes first","err"); return; }
-    setBusy(b=>({...b,[fieldId]:"polish"}));
-    try{
-      const r=await fetch("/api/polish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:current,label})});
-      const j=await r.json();
-      if(!r.ok) throw new Error(j.error||"Polish failed");
-      // Append as a new version; preserve earlier versions so the user can pick any of them.
-      setPolishOut(p=>({...p,[fieldId]:{apply,versions:[...((p[fieldId]&&p[fieldId].versions)||[]),j.polished]}}));
-    }catch(e){ showToast("Polish: "+(e.message||"failed"),"err"); }
-    finally{ setBusy(b=>{const n={...b};delete n[fieldId];return n;}); }
+    const d=draftRef.current;
+    if(!draftHasContent(d)){ showToast("Add a subject or some copy first","err"); return; }
+    const {wasNew,id,rec}=makeRecord(d);
+    onSaveStay(rec);
+    if(wasNew) setDraft(p=>({...p,id,_isNew:false}));
+    const cmd=`/comms polish ${id} ${fieldId}`;
+    try{ await navigator.clipboard.writeText(cmd); }catch{ showToast("Copy failed: "+cmd,"err"); return; }
+    setPolishOut(p=>({...p,[fieldId]:{apply,versions:(p[fieldId]&&p[fieldId].versions)||[],waiting:true,seen:((p[fieldId]&&p[fieldId].versions)||[]).length,cmd}}));
+    showToast("Saved and copied. Paste it in Claude Code, then click Load.");
   }
+  const polishLabel=(fid)=>busy[fid]==="polish"?"Loading…":(polishOut[fid]&&polishOut[fid].waiting?"⤓ Load Claude's versions":(polishOut[fid]?"✨ Re-polish":"✨ Polish"));
   const clearPolish=(fieldId)=>setPolishOut(p=>{const n={...p};delete n[fieldId];return n;});
   function usePolishVersion(fieldId,text){
     const o=polishOut[fieldId]; if(o&&o.apply) o.apply(text);
@@ -3043,7 +3058,14 @@ function NewsletterEditor({draft,setDraft,today,events,contacts,profile,newslett
   // Result card rendered directly under a field. Original stays visible above; each re-polish
   // adds a numbered version, each independently selectable.
   function polishPanel(fieldId){
-    const o=polishOut[fieldId]; if(!o||!o.versions.length) return null;
+    const o=polishOut[fieldId]; if(!o) return null;
+    if(o.waiting&&!o.versions.length) return (
+      <div style={{marginTop:6,border:"1px dashed var(--acid)",borderRadius:8,background:"var(--acid-lt)",padding:8,fontSize:12,color:"#3a3d00"}}>
+        Copied <code>{o.cmd}</code>. Paste it in Claude Code, then click ⤓ Load Claude's versions.
+        <button className="btn btn-ghost btn-sm" style={{padding:"1px 7px",fontSize:11,marginLeft:6}} onClick={()=>clearPolish(fieldId)}>✕</button>
+      </div>
+    );
+    if(!o.versions.length) return null;
     const multi=o.versions.length>1;
     return (
       <div style={{marginTop:6,border:"1px solid var(--acid)",borderRadius:8,background:"var(--acid-lt)",padding:8}}>
@@ -3332,7 +3354,7 @@ function NewsletterEditor({draft,setDraft,today,events,contacts,profile,newslett
                         <div className="fg" key={sec.key} data-fkey={sec.key}>
                           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
                             <label className="fl" style={{...LBL,margin:0}}>{sec.label}</label>
-                            {sec.polish&&<button className="btn btn-ghost btn-sm" style={PB} disabled={busy[fid]==="polish"} onClick={()=>runPolish(fid,sec.label,fv[sec.key]||"",t=>setField(sec.key,t))}>{busy[fid]==="polish"?"Polishing…":(polishOut[fid]?"✨ Re-polish":"✨ Polish")}</button>}
+                            {sec.polish&&<button className="btn btn-ghost btn-sm" style={PB} disabled={busy[fid]==="polish"} onClick={()=>runPolish(fid,sec.label,fv[sec.key]||"",t=>setField(sec.key,t))}>{polishLabel(fid)}</button>}
                           </div>
                           <textarea className="fta" rows={sec.rows||2} value={fv[sec.key]||""} onFocus={()=>focusScroll(sec.key)} onChange={e=>setField(sec.key,e.target.value)} placeholder={sec.polish?"Brain-dump here, then ✨ Polish…":"Type your copy…"}/>
                           {polishPanel(fid)}
@@ -3356,7 +3378,7 @@ function NewsletterEditor({draft,setDraft,today,events,contacts,profile,newslett
                                 const fid=`${sec.key}.${idx}.${f.k}`;
                                 return (
                                   <div key={f.k}>
-                                    {f.polish&&<div style={{textAlign:"right",marginBottom:2}}><button className="btn btn-ghost btn-sm" style={{padding:"1px 7px",fontSize:11}} disabled={busy[fid]==="polish"} onClick={()=>runPolish(fid,f.ph,item[f.k]||"",t=>setItem(sec.key,idx,f.k,t))}>{busy[fid]==="polish"?"Polishing…":(polishOut[fid]?"✨ Re-polish":"✨ Polish")}</button></div>}
+                                    {f.polish&&<div style={{textAlign:"right",marginBottom:2}}><button className="btn btn-ghost btn-sm" style={{padding:"1px 7px",fontSize:11}} disabled={busy[fid]==="polish"} onClick={()=>runPolish(fid,f.ph,item[f.k]||"",t=>setItem(sec.key,idx,f.k,t))}>{polishLabel(fid)}</button></div>}
                                     <input className="fi" value={item[f.k]||""} onFocus={()=>focusScroll(sec.key,idx)} onChange={e=>setItem(sec.key,idx,f.k,e.target.value)} placeholder={f.ph}/>
                                     {f.polish&&polishPanel(fid)}
                                   </div>

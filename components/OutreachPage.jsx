@@ -16,7 +16,7 @@ import { useState, useEffect, useMemo } from "react";
 import {
   fetchOutreachAccounts, createOutreachAccount, updateOutreachAccount,
   fetchOutreachMessages, saveOutreachMessage, deleteOutreachMessage,
-  fetchCrmRecordsByIds, findContactByHandle, saveContacts, rewriteOutreachMessage,
+  fetchCrmRecordsByIds, findContactByHandle, saveContacts, fetchOutreachMessage,
 } from "../lib/services";
 import {
   OUTREACH_STATUS, STATUS_ORDER, REACHED, RESPONDED, LOG, cleanHandle, profileUrl, matchHandle,
@@ -450,22 +450,13 @@ function MessagesTab({ messages, setMessages, active, setActive, events, onDirty
   const [ask, setAsk] = useState("");
   const [working, setWorking] = useState(false);
   const [prev, setPrev] = useState(null);
+  const [waiting, setWaiting] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => { setDraft(active ? { ...active } : null); setPrev(null); }, [active?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setDraft(active ? { ...active } : null); setPrev(null); setWaiting(null); }, [active?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const dirty = Boolean(draft && active && (draft.name !== active.name || draft.body !== active.body));
   useEffect(() => { onDirty?.(dirty); }, [dirty, onDirty]);
-
-  // Real upcoming dates, so "invite them to the next show" never needs a guess.
-  const context = useMemo(() => {
-    const today = todayET();
-    const next = events
-      .filter((e) => e.event_date && e.event_date >= today && e.status !== "completed" && e.status !== "cancelled")
-      .sort((a, b) => a.event_date.localeCompare(b.event_date)).slice(0, 6)
-      .map((e) => `- ${e.name}, ${new Date(e.event_date + "T00:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}${e.location ? ` at ${e.location}` : ""}`);
-    return next.length ? `Upcoming Sprout Society events (real dates, use only if relevant):\n${next.join("\n")}` : "";
-  }, [events]);
 
   const pick = (id) => {
     if (dirty) { showToast?.("Save or undo your edits first.", "err"); return; }
@@ -499,15 +490,28 @@ function MessagesTab({ messages, setMessages, active, setActive, events, onDirty
     setActive(left[0]?.id || null);
   };
 
+  // Rewrites run in Claude Code (/comms rewrite), not the Anthropic API. The button copies the
+  // command; Claude saves the new body straight onto the message; Load brings it in here.
   const rewrite = async () => {
     if (!ask.trim()) { showToast?.("Tell Claude what to change.", "err"); return; }
+    if (dirty) { showToast?.("Save the message first, so Claude rewrites what you see.", "err"); return; }
+    const cmd = `/comms rewrite ${draft.id} ${ask.trim().replace(/\s+/g, " ")}`;
+    try { await navigator.clipboard.writeText(cmd); } catch { showToast?.("Copy failed: " + cmd, "err"); return; }
+    setWaiting(draft.body);
+    showToast?.("Copied. Paste it in Claude Code, then click Load Claude's rewrite.");
+  };
+
+  const loadRewrite = async () => {
     setWorking(true);
-    const { text, error } = await rewriteOutreachMessage(draft.body, ask.trim(), context);
+    const { message, error } = await fetchOutreachMessage(draft.id);
     setWorking(false);
-    if (error) { showToast?.(error, "err"); return; }
-    setPrev(draft.body);
-    setDraft((d) => (d?.id === draft.id ? { ...d, body: text } : d));
-    setAsk("");
+    if (error || !message) { showToast?.("Could not load: " + (error || "message not found"), "err"); return; }
+    if (message.body === waiting) { showToast?.("Nothing new yet. Run the command in Claude Code first.", "err"); return; }
+    setMessages((l) => l.map((m) => (m.id === message.id ? message : m)));
+    setPrev(waiting);
+    setDraft({ ...message });
+    setWaiting(null); setAsk("");
+    showToast?.("Claude's rewrite is saved. Undo puts the old text back, then Save message.");
   };
 
   if (!draft) return <div className="ot-empty"><b>No messages yet</b>Add the message Copy message should use.<br /><br /><button className="ot-btn" onClick={add}>+ Add a message</button></div>;
@@ -530,10 +534,11 @@ function MessagesTab({ messages, setMessages, active, setActive, events, onDirty
         <div><label className="ot-lbl" htmlFor="ot-m-ai">Ask Claude to rewrite it</label>
           <input id="ot-m-ai" className="ot-in" placeholder="Make it shorter, or invite them to the next show" value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") rewrite(); }} /></div>
         <div className="ot-bar" style={{ margin: 0 }}>
-          <button className="ot-btn2" disabled={working} onClick={rewrite}>{working ? "Rewriting…" : "Rewrite"}</button>
+          <button className="ot-btn2" onClick={rewrite}>Copy command</button>
+          {waiting != null && <button className="ot-btn2" disabled={working} onClick={loadRewrite}>{working ? "Loading…" : "⤓ Load Claude's rewrite"}</button>}
           {prev != null && <button className="ot-btn2" onClick={() => { setDraft({ ...draft, body: prev }); setPrev(null); }}>↶ Undo</button>}
         </div>
-        <div style={{ fontSize: 12.5, color: "var(--dim)" }}>The rewrite lands in the message box. Nothing changes until you press Save message.</div>
+        <div style={{ fontSize: 12.5, color: "var(--dim)" }}>Copy command puts a /comms line on your clipboard. Paste it in Claude Code, and Claude saves the rewrite onto this message. Then click Load Claude's rewrite.</div>
       </div>
     </div>
   );
