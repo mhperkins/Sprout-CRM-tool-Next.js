@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery · Claude work moves into Claude Code · 2026-12-09</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+:root{--ink:#030000;--acid:#C6C902;--banana:#FAD100;--fuchsia:#E10098;--cyan:#73C4D6;--paper:#F7F7F6}
+*{box-sizing:border-box;margin:0}body{font-family:Lato,system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:40px 20px}
+.slide{max-width:1100px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.top{background:var(--ink);color:#fff;padding:34px 40px;border-bottom:6px solid var(--acid)}
+.eb{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--acid);font-weight:900}
+h1{font-size:34px;font-weight:900;margin:10px 0 8px;line-height:1.15}.sub{color:#cfcfcb;font-size:16px;line-height:1.5}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.b{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#1d1b1b;border:1px solid #3a3838}
+.b.k{background:var(--acid);color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;padding:30px 40px}
+.card{border-radius:10px;padding:20px;background:var(--paper);border-left:6px solid var(--cyan)}
+.card.f{border-color:var(--fuchsia)}.card.y{border-color:var(--banana)}.card.a{border-color:var(--acid)}
+.card h2{font-size:17px;font-weight:900;margin-bottom:8px}.card ul{padding-left:18px;font-size:14px;line-height:1.55}
+code{background:#ececea;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 40px 30px;font-size:14px;font-weight:700}
+.step{background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}.arr{color:var(--fuchsia);font-size:20px}
+.foot{background:var(--paper);padding:16px 40px;font-size:13px;color:#6b6b68;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style></head><body>
+<div class="slide">
+ <div class="top">
+  <div class="eb">Sprout CRM · Delivered 2026-12-09</div>
+  <h1>The app no longer calls the Anthropic API</h1>
+  <div class="sub">Grants, newsletter Polish and Outreach rewrites now run in Claude Code on the Max plan. Scripts save the results into the CRM.</div>
+  <div class="badges"><span class="b k">merge 55864d4</span><span class="b">692acfd Grants</span><span class="b">8096f82 Comms</span><span class="b">branch main</span><span class="b">effort: medium</span></div>
+ </div>
+ <div class="flow"><span class="step">Click a button in the CRM</span><span class="arr">→</span><span class="step">Command copied</span><span class="arr">→</span><span class="step">Paste in Claude Code</span><span class="arr">→</span><span class="step">Script saves to Supabase</span><span class="arr">→</span><span class="step">Load / Reload in the CRM</span></div>
+ <div class="grid">
+  <div class="card f"><h2>🌱 Grants · /grants</h2><ul>
+   <li>Weekly paid scans unscheduled (pg_cron)</li>
+   <li>scan, score, brief, strategy, draft, polish</li>
+   <li><code>lib/grantsImport.js</code> keeps rules, dedupe, link checks</li>
+   <li>Workspace refuses to overwrite Claude's newer copy</li></ul></div>
+  <div class="card"><h2>✨ Newsletter Polish · /comms polish</h2><ul>
+   <li>Polish saves the draft, then copies the command</li>
+   <li>3 versions land in <code>data.polish</code>, never the field</li>
+   <li>⤓ Load Claude's versions, then ✓ Use this</li></ul></div>
+  <div class="card y"><h2>📣 Outreach rewrite · /comms rewrite</h2><ul>
+   <li>Copy command on Outreach › Messages</li>
+   <li>Stale-read guard before saving the body</li>
+   <li>⤓ Load Claude's rewrite; Undo restores</li></ul></div>
+  <div class="card a"><h2>🧹 Removed</h2><ul>
+   <li><code>/api/grants/ai</code>, <code>/api/cron/grants-scan</code>, <code>lib/grantsScan.js</code></li>
+   <li><code>/api/polish</code>, <code>/api/outreach-rewrite</code></li>
+   <li><code>@anthropic-ai/sdk</code> dependency</li>
+   <li>Verified: build + live script round trips</li></ul></div>
+ </div>
+ <div class="foot"><span>Next: reload VS Code so /grants and /comms load · remove ANTHROPIC_API_KEY from Vercel</span><span>Sprout Society CRM</span></div>
+</div></body></html>

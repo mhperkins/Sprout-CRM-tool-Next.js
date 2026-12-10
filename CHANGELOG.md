@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-09: Grants, Polish and Outreach rewrite run in Claude Code; the app no longer calls the Anthropic API
+
+Merge `55864d4` (`grants-local`: `692acfd`, `8096f82`). Effort: medium. Ran on Opus 5.5.
+
+- **Why:** an $11.45 Anthropic auto-recharge with no apps in use. The weekly Grants scans (Opus + web search) were the likely spend. Max chose the Career Desk model: do the Claude work in Claude Code on the subscription, import the results.
+- **Grants:** weekly pg_cron scans unscheduled; `/api/grants/ai`, `/api/cron/grants-scan`, `lib/grantsScan.js` removed. New `lib/grantsImport.js` + `scripts/grants/*` and the `/grants` skill (scan, score, brief, strategy, draft, polish). Buttons copy the command; the Workspace snapshots Grant Metrics numbers and won't save over Claude's newer copy (Reload).
+- **Comms:** `/api/polish`, `/api/outreach-rewrite` and `@anthropic-ai/sdk` removed. New `scripts/comms/*` and the `/comms` skill. Newsletter ✨ Polish saves, copies `/comms polish`, then Load shows Claude's versions; Outreach Messages copies `/comms rewrite`, then Load brings the saved rewrite in (Undo available).
+- **Verified:** build; live round trips for every script on throwaway records (deleted). UI not clicked through (login wall).
+- **Next:** reload VS Code so the skills load; remove `ANTHROPIC_API_KEY` from Vercel; check the Anthropic console for other callers.
+
 ## 2026-12-07 (later): Grants section in the CRM, built on the Career Desk model
 
 Merge `f455af3` (`grants`: `61db757`). Effort: high (shared-data steps: locking `sprout_grants` and linking the 9 grants). Ran on Opus 5.5.
