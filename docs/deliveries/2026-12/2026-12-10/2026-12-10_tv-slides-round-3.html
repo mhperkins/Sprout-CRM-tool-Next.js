@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery: Winter Reading TV slideshow</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#030000;--acid:#C6C902;--banana:#FAD100;--fuchsia:#E10098;--cyan:#73C4D6;--paper:#F7F7F6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lato,system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:40px 20px}
+.slide{max-width:1100px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.top{background:var(--ink);color:#fff;padding:32px 40px;border-bottom:5px solid var(--acid)}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--acid);font-weight:900}
+h1{font-size:34px;font-weight:900;margin:8px 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.b{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#222;color:#fff}
+.b.acid{background:var(--acid);color:var(--ink)}.b.fu{background:var(--fuchsia)}.b.cy{background:var(--cyan);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:32px 40px}
+.card{border-radius:10px;padding:20px;background:var(--paper);border-left:6px solid var(--cyan)}
+.card:nth-child(2){border-color:var(--fuchsia)}.card:nth-child(3){border-color:var(--acid)}
+.ic{font-size:26px}.card h3{font-size:17px;margin:8px 0 6px}.card p{font-size:14px;line-height:1.5;color:#3a3a38}
+code{background:#eee;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.foot{padding:16px 40px 28px;font-size:13px;color:#6b6b68}
+</style></head><body>
+<div class="slide">
+  <div class="top">
+    <div class="eyebrow">Delivered · 2026-12-10</div>
+    <h1>TV slideshow round 3: Showcase slide last</h1>
+    <div class="badges"><span class="b acid">main</span><span class="b">commit a92bdd6</span><span class="b fu">4 slides</span><span class="b cy">Live</span><span class="b">Effort: low</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="ic">✏️</div><h3>New title</h3><p>"Showcase at Sprout Society"</p></div>
+    <div class="card"><div class="ic">💬</div><h3>New subheader</h3><p>"Scan below to feature on our music and art showcases coming up in 2027!"</p></div>
+    <div class="card"><div class="ic">↪️</div><h3>Plays last</h3><p>Deck order: The Winter Reading, Our story, Host, Showcase.</p></div>
+  </div>
+  <div class="foot"><code>sprout-crm-tool-next-js.vercel.app/sprout-tv.html</code> · branch tv-submit-last merged and removed · checked at 1920x1080 and 951x877</div>
+</div>
+</body></html>

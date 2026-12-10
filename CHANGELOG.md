@@ -2,6 +2,15 @@
 
 ---
 
+## 2026-12-10: TV slideshow round 3 (Showcase slide last)
+
+Merge of `tv-submit-last` (`a92bdd6`). Effort: low.
+
+- The submissions slide is now titled "Showcase at Sprout Society", with the subheader "Scan below to feature on our music and art showcases coming up in 2027!", and plays last.
+- Deck order: The Winter Reading, Our story, Host, Showcase.
+
+---
+
 ## 2026-12-10: TV slideshow round 2 (Drawers website QR + call for submissions)
 
 Merge `f5e2321` (`tv-drawers-submit`: `56171fb`). Effort: low.
