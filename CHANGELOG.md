@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-10: TV slideshow round 2 (Drawers website QR + call for submissions)
+
+Merge `f5e2321` (`tv-drawers-submit`: `56171fb`). Effort: low.
+
+- **Winter Reading slide:** the QR now goes to Drawers' website (drawerslit.com) instead of the check-in page.
+- **New slide:** "Show your art at Sprout Society", a call for submissions for future showcases, QR to `/submit`.
+- **QR tracker:** both Drawers codes now sit in their own group, Drawers Winter Reading.
+- Deck order: The Winter Reading, Show your art, Our story, Host.
+
+---
+
 ## 2026-12-10: TV slideshow for The Winter Reading
 
 Merge `80d634e` (`winter-reading-tv`: `4b4f1fd`, `f76832f`). Effort: low.
