@@ -2,6 +2,12 @@
 
 ---
 
+## 2026-12-13 (latest): No suggested donation on the Awestruck check-in
+
+Merge `a1f1d23` (worktree `checkin-no-donation`). Effort: low.
+
+- The event is ticketed, so the suggested donation block and Stripe link came off `/awestruck.html`. After check-in, people see the program button and the get-involved links.
+
 ## 2026-12-13 (later): Awestruck check-in page + program QR on the title slide
 
 Merges `00c1aff` (worktree `awestruck-checkin`) and `29720d5` (worktree `tv-title-qr`). Effort: low.
