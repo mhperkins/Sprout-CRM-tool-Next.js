@@ -2,7 +2,13 @@
 
 ---
 
-## 2026-12-13 (latest): Vendors on the Also Performing slide
+## 2026-12-13 (latest): $10 Venmo ticket link on the Awestruck check-in page
+
+Effort: low. Merge `fda884e` (worktree `awestruck-ticket`, removed).
+
+- `/awestruck.html`: the intro line now says tickets are $10 on Venmo (linked), and after check-in a blue box with a **Pay $10 on Venmo** button sits above See tonight's program. Both go to `venmo.com/u/aalishajai`. Verified live.
+
+## 2026-12-13: Vendors on the Also Performing slide
 
 Effort: low.
 
