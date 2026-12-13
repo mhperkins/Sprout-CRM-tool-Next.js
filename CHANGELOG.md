@@ -2,7 +2,13 @@
 
 ---
 
-## 2026-12-13 (latest): Other Awestruck acts on the program page
+## 2026-12-13 (latest): Vendors on the Also Performing slide
+
+Effort: low.
+
+- The TV "Also Performing Tonight" slide is now three equal columns: Music (Sav x Jax, Blue Cows, Nick Loud), Comedy (Audrey Black), Vendors (Cyrethe, Ariel Bold). Names shrank slightly to fit a third (3.9vw).
+
+## 2026-12-13: Other Awestruck acts on the program page
 
 Effort: low.
 
