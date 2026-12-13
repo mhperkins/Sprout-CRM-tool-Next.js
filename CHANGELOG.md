@@ -2,7 +2,13 @@
 
 ---
 
-## 2026-12-13 (latest): Sav x Jax removed (not playing)
+## 2026-12-13 (latest): Blue Cows on the Awestruck program and slideshow
+
+Effort: low. Merge `a17cab1` (worktree `program-blue-cows`, removed).
+
+- Blue Cows sent their program entry. Program page card now has their bio + Instagram (@bluecows.band). TV: added to the Music & Vendors slide (now 3 cards: Nick Loud, Blue Cows, Cyrethe Studio); Also Performing drops its empty Music column (Comedy: Audrey Black | Vendors: Ariel Bold). Rendered at 1920x1080 and 390px.
+
+## 2026-12-13: Sav x Jax removed (not playing)
 
 Effort: low. Merge `87bf1f8` (worktree `remove-sav-jax`, removed).
 
