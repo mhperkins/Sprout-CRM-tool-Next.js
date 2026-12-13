@@ -2,7 +2,14 @@
 
 ---
 
-## 2026-12-13 (latest): Blue Cows on the Awestruck program and slideshow
+## 2026-12-13 (latest): Ariel Bold added; full Awestruck lineup on slideshow and program
+
+Effort: low. Merge `ea81a70` (worktree `awestruck-ariel`, removed).
+
+- Ariel Bold sent her program entry (Art). Program page: full cards (bio, Tip, Instagram) for Nick Loud, Ariel Bold, and Cyrethe Studio; the Vendors section is now **Art & Vendors**. TV deck = 9 slides: Music & Vendors split into **More Music** (Nick Loud, Blue Cows) and **Art & Vendors** (`tv-slides/awestruck-art.html`: Ariel Bold, Cyrethe Studio); Also Performing is now only Comedy: Audrey Black (no program entry yet).
+- Checked: all 9 names (Aalisha, buddhababy, Blue Cows, Nick Loud, Pratima Mani, Ishika Muchhal, Audrey Black, Ariel Bold, Cyrethe Studio) appear on both. Rendered at 1920x1080 and 390px.
+
+## 2026-12-13: Blue Cows on the Awestruck program and slideshow
 
 Effort: low. Merge `a17cab1` (worktree `program-blue-cows`, removed).
 
