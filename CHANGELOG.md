@@ -2,7 +2,13 @@
 
 ---
 
-## 2026-12-13 (latest): Venmo copy tweak + Music & Vendors TV slide
+## 2026-12-13 (latest): Sav x Jax removed (not playing)
+
+Effort: low. Merge `87bf1f8` (worktree `remove-sav-jax`, removed).
+
+- Took Sav x Jax off the TV deck's Also Performing slide (now Blue Cows | Audrey Black | Ariel Bold) and off the program page (`sprout-sign-in.html?welcome`).
+
+## 2026-12-13: Venmo copy tweak + Music & Vendors TV slide
 
 Effort: low. Merges `9cf4781` (`awestruck-venmo-copy`) and `9e72e3e` (`tv-awestruck-new`), worktrees removed.
 
