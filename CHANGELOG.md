@@ -2,7 +2,14 @@
 
 ---
 
-## 2026-12-13 (latest): $10 Venmo ticket link on the Awestruck check-in page
+## 2026-12-13 (latest): Venmo copy tweak + Music & Vendors TV slide
+
+Effort: low. Merges `9cf4781` (`awestruck-venmo-copy`) and `9e72e3e` (`tv-awestruck-new`), worktrees removed.
+
+- `/awestruck.html`: the check-in screen no longer links Venmo; it says "Tickets are $10, with the Venmo link on the next page." The Pay $10 on Venmo button after check-in stays.
+- TV deck: new **Music & Vendors** slide (`tv-slides/awestruck-more.html`, after Comedy) from two new program entries: Nick Loud (@nloud127) and Cyrethe Studio (@cyrethe.studio), initials tiles since neither sent a photo. Both came off Also Performing (now Sav x Jax, Blue Cows | Audrey Black | Ariel Bold). Deck = 8 slides. Rendered at 1920x1080 and 951x877; verified live.
+
+## 2026-12-13: $10 Venmo ticket link on the Awestruck check-in page
 
 Effort: low. Merge `fda884e` (worktree `awestruck-ticket`, removed).
 
