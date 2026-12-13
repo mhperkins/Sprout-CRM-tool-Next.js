@@ -2,7 +2,13 @@
 
 ---
 
-## 2026-12-13 (latest): Also Performing Tonight slide
+## 2026-12-13 (latest): Get involved on the program page
+
+Effort: low.
+
+- The program page (`sprout-sign-in.html#panel-welcome`, reached by the program QR and after door sign-in) now ends with the same Get involved section as the Awestruck check-in page: Host an event, Submit your work, @sproutsocietyorg, Discord. It replaces the "Leave your email" call-for-submissions blurb. Checked at 390px.
+
+## 2026-12-13: Also Performing Tonight slide
 
 Effort: low.
 
