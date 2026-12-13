@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-13: TV deck and program for The Awestruck Collective
+
+Merge `b1cb6d3` (worktree `tv-awestruck`). Effort: medium.
+
+- New TV deck, 6 slides: title slide with Max's flyer (Picture1.png) and a QR to About Aalisha, then Tonight's Music (Aalisha, buddhababy) and Tonight's Comedy (Pratima Mani, Ishika Muchhal) from the event's program entries, then Our story, Host and Showcase.
+- The two program slides use a two-row grid (bios auto-size to 61px at 1080p).
+- New QR group **Awestruck Collective** (`awestruck-collective-2026`): `new-sprout-sign-in-2026-awestruck-program` goes to the program (sign-in skipped) and `new-sprout-sign-in-2026-awestruck-about-aalisha` goes to aalishamusic.com. PNGs saved in Downloads.
+- The door sign-in page's program (`#panel-welcome`) now shows the Awestruck lineup instead of Vol. 5. Checked at 390px with no sideways scroll.
+- Why: Aalisha's album release show is tonight, 4 to 8pm.
+
 ## 2026-12-10: QR tracker groups for the Winter Reading and call for submissions
 
 No app code. Effort: low.
