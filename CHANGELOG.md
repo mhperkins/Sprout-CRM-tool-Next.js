@@ -2,6 +2,14 @@
 
 ---
 
+## 2026-12-13 (later): Awestruck check-in page + program QR on the title slide
+
+Merges `00c1aff` (worktree `awestruck-checkin`) and `29720d5` (worktree `tv-title-qr`). Effort: low.
+
+- New check-in page **`/awestruck.html`**, a copy of the Winter Reading one: name + email, Source `awestruck` in the kiosk Sign-ins sheet, then **See tonight's program**, suggested donation (same Stripe link), and get-involved links.
+- New tracked QR `new-sprout-sign-in-2026-awestruck-check-in` (group Awestruck Collective) → `/awestruck.html`; PNG `Downloads\awestruck-check-in-qr.png`.
+- Title slide now carries two QRs side by side: About Aalisha and Tonight's Program.
+
 ## 2026-12-13: TV deck and program for The Awestruck Collective
 
 Merge `b1cb6d3` (worktree `tv-awestruck`). Effort: medium.
