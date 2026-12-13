@@ -2,7 +2,14 @@
 
 ---
 
-## 2026-12-13 (latest): No suggested donation on the Awestruck check-in
+## 2026-12-13 (latest): Also Performing Tonight slide
+
+Effort: low.
+
+- New TV slide `tv-slides/awestruck-also.html`, after the Comedy slide: names only, for the acts with no program entry yet. Music: Sav & Jax, Blue Cows, Nick Loud. Comedy: Audrey Black. It carries the same program QR. The deck is now 7 slides.
+- When one of them sends the program form, move them onto a full card slide and drop their name here.
+
+## 2026-12-13: No suggested donation on the Awestruck check-in
 
 Merge `a1f1d23` (worktree `checkin-no-donation`). Effort: low.
 
