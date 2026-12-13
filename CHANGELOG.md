@@ -2,7 +2,14 @@
 
 ---
 
-## 2026-12-13 (latest): Get involved on the program page
+## 2026-12-13 (latest): Other Awestruck acts on the program page
+
+Effort: low.
+
+- Program page adds name-only cards (yellow initials tile) for the acts with no program entry: Sav x Jax, Blue Cows, Nick Loud (Music), Audrey Black (Comedy), and a new Vendors section: Cyrethe, Ariel Bold.
+- The TV "Also Performing Tonight" slide now spells **Sav x Jax**, matching the printed sign and flyer.
+
+## 2026-12-13: Get involved on the program page
 
 Effort: low.
 
