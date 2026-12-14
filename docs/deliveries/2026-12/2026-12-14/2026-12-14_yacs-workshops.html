@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery · YACS workshops set up · 2026-12-14</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+:root{--ink:#030000;--acid:#C6C902;--banana:#FAD100;--fuchsia:#E10098;--cyan:#73C4D6;--paper:#F7F7F6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);font-family:Lato,system-ui,sans-serif;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.slide{width:100%;max-width:1100px;background:var(--ink);border:1px solid #222;border-radius:14px;padding:40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.eyebrow{color:var(--acid);font-weight:900;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+h1{margin:8px 0 6px;font-size:36px;font-weight:900;line-height:1.15}
+.sub{color:#bdbdb8;font-size:15px;max-width:640px;line-height:1.5}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.b{font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;letter-spacing:.5px}
+.b-a{background:var(--acid);color:var(--ink)}.b-c{background:var(--cyan);color:var(--ink)}.b-f{background:var(--fuchsia)}.b-y{background:var(--banana);color:var(--ink)}
+.rule{height:3px;background:var(--acid);margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#111;border-radius:10px;padding:18px;border-left:6px solid var(--cyan)}
+.card.f{border-color:var(--fuchsia)}.card.y{border-color:var(--banana)}.card.a{border-color:var(--acid)}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:900}
+.card p,.card li{margin:0;color:#d6d6d2;font-size:13.5px;line-height:1.55}
+.card ul{margin:0;padding-left:18px}
+.dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.d{font-size:12px;padding:4px 8px;border-radius:6px;background:#1d1d1d;color:#fff}
+.d.hold{background:var(--banana);color:var(--ink);font-weight:900}
+.foot{margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8a8a86;font-size:12.5px}
+code{background:#1d1d1d;padding:2px 6px;border-radius:4px;color:var(--acid);font-size:12.5px}
+@media(max-width:600px){.slide{padding:24px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top">
+    <div>
+      <div class="eyebrow">Sprout CRM · Delivery · 2026-12-14</div>
+      <h1>YACS workshops are booked</h1>
+      <div class="sub">Young Adult Art Collective and Showcase, run by BrooklynYAS (CAMBA). 13 free Thursday workshops for LGBTQI+ young people ages 13 to 35, on the CRM, the Sprout calendar, and a portal.</div>
+    </div>
+    <div class="badges">
+      <span class="b b-a">Effort: low</span>
+      <span class="b b-c">Data + calendar</span>
+      <span class="b b-f">No app code</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card">
+      <h3>🗓 Event + Sprout calendar</h3>
+      <p><code>evt_yacs_workshops_2027</code> · Thursdays 5 to 7pm · Hosted by Partner</p>
+      <div class="dates">
+        <span class="d">2/4</span><span class="d">2/11</span><span class="d">2/18</span><span class="d hold">2/25 HOLD 3–5</span>
+        <span class="d">3/4</span><span class="d">3/11</span><span class="d">3/18</span><span class="d">3/25</span>
+        <span class="d">4/1</span><span class="d">4/8</span><span class="d">4/15</span><span class="d">4/22</span><span class="d">4/29</span>
+      </div>
+    </div>
+    <div class="card f">
+      <h3>🔗 Portal for Nyrie</h3>
+      <ul>
+        <li>Logos for the flyer</li>
+        <li>Files: upload the flyer</li>
+        <li>Links: add the registration form</li>
+        <li>Basics filled in: Free, 20 people, Workshop / class</li>
+      </ul>
+    </div>
+    <div class="card y">
+      <h3>👤 Nyrie's record</h3>
+      <ul>
+        <li>Meeting logged 12/14</li>
+        <li>12/15: send portal link, ask Danielle for the consent form</li>
+        <li>1/5: 2/25 decision, subcommittee invite, flyer + form</li>
+      </ul>
+    </div>
+    <div class="card a">
+      <h3>✉️ Draft email (maxperkins@)</h3>
+      <p>"Your YACS event portal at Sprout Society": how the portal works, logos, flyer upload, form link, dates. Max fixes one leftover "YAKS" and sends.</p>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Committed: <code>CHANGELOG.md</code> + this slide · branch <code>main</code> · commit <code>see git log</code></span>
+    <span>Open: portal Audience says "Open to the public" · plan for fragile clay</span>
+  </div>
+</div>
+</body>
+</html>

@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-14: YACS workshops set up (BrooklynYAS / CAMBA)
+
+Effort: low. No app code; CRM data, Sprout HQ calendar, and a Gmail draft.
+
+- **Why:** Max met Nyrie Smith (CAMBA Brooklyn Coalition) to lock in YACS (Young Adult Art Collective and Showcase), a free 13-week art workshop series for LGBTQI+ young people ages 13 to 35.
+- **Event `evt_yacs_workshops_2027`:** 13 Thursdays, 2/4 to 4/29/2027, 5 to 7pm, Hosted by Partner, Nyrie linked, meeting recap in the notes. All 13 dates are on the Sprout HQ calendar as confirmed booking dates; **2/25 is a 3 to 5pm hold** ("[HOLD] YACS Workshops") because of the open house, pending BrooklynYAS's call (3 to 5pm or skip).
+- **Portal** created for Nyrie (logos for the flyer, Files and Links for the flyer and registration form); Max filled in the basics. Audience reads "Open to the public" while eligibility is 13 to 35 LGBTQI+ (flagged).
+- **Nyrie's record:** old follow-up closed, meeting logged, next actions 12/15 (send portal link, ask Danielle for the storage consent form) and 1/5 (2/25 decision, subcommittee invite, flyer + form).
+- **Draft email** to Nyrie in maxperkins@ explaining the portal; one leftover "YAKS" for Max to fix by hand before sending.
+- Name corrected from "YAKS" to "YACS" everywhere, including the event id (first made as `evt_yaks_workshops_2027`, then moved; slots, portal, notes, and calendar entries repointed).
+
 ## 2026-12-13 (latest): Ariel Bold added; full Awestruck lineup on slideshow and program
 
 Effort: low. Merge `ea81a70` (worktree `awestruck-ariel`, removed).
