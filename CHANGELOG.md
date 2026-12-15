@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-14 (later): Awestruck recap, new contacts, and the master list sorted by event
+
+Effort: low. No app code; CRM data and the master sign-in Sheet.
+
+- **Awestruck recap (12/13):** 22 door check-ins on `/awestruck.html` (23 rows; Claire Biles signed in twice), all between 4:16 and 5:59pm. QR scans that day: check-in 31, program 5, About Aalisha 1, host form 1. Only Candice Wu was already in the CRM.
+- **Awestruck event outcomes:** headcount 22, emails collected 22, rental fee $100, paid (date blank). The 22 people are on the event's People list as confirmed.
+- **21 new Community contacts** (tag `awestruck_2026_12_13`, how heard "Awestruck Invitees", warm, 12/13 touchpoint): 20 attendees + Pratima Mani (Showcase). Candice Wu merged (email fixed to cw4115@nyu.edu).
+- **Winter Reading (12/10):** headcount 12, typed by Max (no sign-ins were made).
+- **Master list Sheet** (`1WlbcQHX…`): backup tab "Master List (backup 2026-12-14)" made first; then the Master List was rewritten by event, newest first (Awestruck, Vol. 5, Vol. 4, Vol. 3, Vol. 2, Happy Hour, Game Night, Show n Tell 5/19, Forms only), performers before attendees, yellow group header rows. Added the 16 missing Vol. 5 sign-ins, the Awestruck group (9 performers incl. Audrey Black + 21 attendees), and every Sprout N Tell lineup from the event pages and program entries.
+- **Max's calls on lineups:** Mara, Javey, and Alexandra are not 5/19 artists; Cody Naka, Moonwater, Sefriyel, and Candice did not perform at later shows; Greg Smith, Ian Lavely, and Alex Lo Grasso did perform (old "don't include" flags cleared). Assumption to confirm: Cody Naka stays a 5/19 artist.
+
 ## 2026-12-14: YACS workshops set up (BrooklynYAS / CAMBA)
 
 Effort: low. No app code; CRM data, Sprout HQ calendar, and a Gmail draft.
