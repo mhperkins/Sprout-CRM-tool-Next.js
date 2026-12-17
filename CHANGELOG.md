@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-17: Awestruck thank-yous and surveys sent
+
+Effort: medium. No app code; survey invites, Gmail, Instagram DMs and the master Sheet.
+
+- **29 personal survey links** for The Awestruck Collective (12/13): 21 attendees, 7 artists, and a host survey for Aalisha. Pratima got the artist survey only. Audrey Black has no contact info yet.
+- **Sent from maxperkins@:** 23 thank-you emails (Max sent Zach's; Claude sent the other 22 after inspecting the first). Attendee emails include the Discord invite. No bounces at first check.
+- **Sent from @sproutsocietyorg:** 6 Instagram DMs to the artists with no email (buddhababy, Ishika, Nick Loud, Blue Cows, Cyrethe, Ariel Bold). No Discord invite (all already in the server); each ends with an invite to host. Ariel's pending message request was accepted first, with Max's OK.
+- **Master Sheet:** two new tabs, "Awestruck Thank-You: Attendees" and "Awestruck Thank-You: Artists", with each person's link and how it was sent. All 29 invites marked sent.
+- **Decided:** keep the private survey (it collects more than a Google review). About a week after replies come in, send every respondent their own words to paste into Google, or ask for a star rating.
+
 ## 2026-12-14 (later): Awestruck recap, new contacts, and the master list sorted by event
 
 Effort: low. No app code; CRM data and the master sign-in Sheet.
