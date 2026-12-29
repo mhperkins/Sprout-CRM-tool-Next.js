@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-29: Hieroglyphics Mixer Event set up for January 9
+
+Effort: low. No app code; CRM data, the Sprout HQ calendar, and Gmail.
+
+- **Why:** Max met with Idean and Amy of Hieroglyphics, an art community, and confirmed their open projector event at Sprout.
+- **Event:** Saturday 1/9/2027, 2 to 6pm, about 50 people, up to 10 presentations. Hosted by Partner. Free, with optional RSVP donations split 50/50.
+- **CRM:** new organization, two contacts, the event with call notes and a 6-item checklist, a prefilled host portal, and a 1/4 follow-up. Amy's last name is a placeholder.
+- **Calendar fix:** the existing hold was saved in Pacific time (4 to 9:30pm ET). It is now 1 to 6:30pm ET, renamed, and linked to the event, so later date edits in the CRM move it.
+- **Email:** Claude drafted the portal link email; Max edited and sent it on 12/29. The Gmail connector had wrapped the link in an expiring Google redirect, so Claude restored the real link before it went out.
+
 ## 2026-12-17: Awestruck thank-yous and surveys sent
 
 Effort: medium. No app code; survey invites, Gmail, Instagram DMs and the master Sheet.
