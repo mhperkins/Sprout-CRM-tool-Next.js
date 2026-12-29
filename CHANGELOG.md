@@ -2,6 +2,16 @@
 
 ---
 
+## 2026-12-29 (later): Artists Way Group booked, all 14 Sundays
+
+Effort: low. No app code; CRM data and the Sprout HQ calendar.
+
+- **Why:** Max's call with Julia Bartley settled the schedule, price, and promotion for the Artist's Way series.
+- **Dates:** 14 Sundays, 1 to 3pm, 1/10 to 5/2/2027. The original 7 were moved from 11am to 1pm, and 7 more were added through the app's booking code. Off 2/21, 2/28, 3/28, and 5/9. 5/16 is a calendar-only hold for a rain date.
+- **Fixed:** the 1/24 session was saved as 1:00am. The event page and portal still showed 11am. Julia wasn't linked to the event.
+- **Rental:** $560 total, in two $280 installments due 1/10 and 5/16. Max sent the invoice and the portal link.
+- **Next:** 1/4, check that the flyer and signup link are in. 1/5, draft personal invite emails to all past participants.
+
 ## 2026-12-29: Hieroglyphics Mixer Event set up for January 9
 
 Effort: low. No app code; CRM data, the Sprout HQ calendar, and Gmail.
